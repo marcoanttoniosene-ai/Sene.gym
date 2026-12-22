@@ -216,3 +216,15 @@ nav a:first-child{background:none;color:inherit}
 }
 .frase{max-width:min(36vw,30rem)}
 @media(max-width:900px){.frase{max-width:none}}
+
+/* informações da casa e anúncio de venda */
+.ficha ul{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+.ficha li{background:var(--vidro);border-radius:14px;padding:1.1rem 1.2rem;color:var(--suave);font-size:.9rem}
+.ficha strong{display:block;color:var(--texto);font:400 1.3rem Newsreader,Georgia,serif;margin-bottom:.3rem}
+.venda{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;width:100%;padding:3.5rem 4vw;background:linear-gradient(120deg,#2c2c2f,#141416 60%,#222225)}
+.venda>div:first-child{flex:1 1 320px;max-width:640px}
+.venda h2{margin-bottom:.5rem}
+.preco{display:grid;gap:.8rem;justify-items:start}
+.preco>strong{font:400 clamp(2rem,4vw,3.2rem)/1.1 Newsreader,Georgia,serif}
+@media(max-width:900px){.ficha ul{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ficha ul{gap:.45rem}.ficha li{padding:.7rem;font-size:.72rem;border-radius:10px}.ficha strong{font-size:.95rem}.venda{padding:2.4rem 5vw;gap:1.2rem}}

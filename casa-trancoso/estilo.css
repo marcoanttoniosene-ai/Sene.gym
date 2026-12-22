@@ -121,3 +121,9 @@ footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-
   .marca{font-size:1rem}
   .topo-cta{font-size:.78rem;padding-left:.9rem;gap:.5rem}
 }
+.mapa{position:relative;border-bottom:1px solid var(--borda)}
+.mapa>img{width:100%;height:clamp(280px,25.2vw,720px);object-fit:cover;object-position:58% 50%}
+.mapa>div{position:absolute;left:4vw;top:1.2rem;background:#100f0de0;border:1px solid var(--borda);border-radius:14px;padding:.8rem 1.4rem}
+.mapa h2{font-size:1.6rem;margin:0}
+.mapa .olho{margin-bottom:.2rem}
+.mapa>small{position:absolute;right:.5rem;bottom:.5rem;background:#000a;border-radius:6px;padding:0 .5rem;font-size:.7rem}

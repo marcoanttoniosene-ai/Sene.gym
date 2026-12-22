@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa em Trancoso · Aluguel por temporada</title>
+<meta name="description" content="Casa para temporada em Trancoso, Bahia: piscina, área gourmet, jardim tropical e campo de areia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="topo">
+  <a class="marca" href="#inicio">Casa <em>Trancoso</em></a>
+  <button class="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#casa">A casa</a>
+    <a href="#ambientes">Ambientes</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#reserva" class="btn pequeno">Reservar</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img src="fotos/piscina-dia.webp" srcset="fotos/piscina-dia-p.webp 700w, fotos/piscina-dia.webp 1600w" sizes="100vw" alt="Piscina com deck e a casa ao fundo">
+  <div class="hero-texto">
+    <p class="sobre">Trancoso · Bahia</p>
+    <h1>Dias lentos,<br><em>entre o verde e a água</em></h1>
+    <p>Casa de temporada com piscina, área gourmet e jardim tropical.</p>
+    <a class="btn" href="#reserva">Consultar disponibilidade</a>
+  </div>
+</section>
+
+<section class="intro" id="casa">
+  <p class="sobre">A casa</p>
+  <h2>Madeira, palha e luz natural</h2>
+  <p>Pé-direito alto, grandes troncos de madeira e panos de vidro que abrem a sala para o jardim. O pergolado de palha filtra o sol e desenha sombras pela casa ao longo do dia.</p>
+  <ul class="destaques">
+    <li><strong>Piscina</strong><span>com prainha e deck</span></li>
+    <li><strong>Área gourmet</strong><span>com churrasqueira</span></li>
+    <li><strong>Mesa grande</strong><span>em madeira maciça</span></li>
+    <li><strong>Campo de areia</strong><span>com gol e rede de proteção</span></li>
+  </ul>
+</section>
+
+<section id="ambientes" class="ambientes">
+  <article>
+    <img loading="lazy" src="fotos/sala-teto.webp" alt="Sala de estar com telhado alto de madeira">
+    <div><p class="sobre">Estar</p><h3>Sala integrada</h3><p>Sofás amplos, mesa de centro em tronco e vista para o jardim de todos os lados.</p></div>
+  </article>
+  <article>
+    <img loading="lazy" src="fotos/cozinha.webp" alt="Cozinha gourmet com bancada preta e churrasqueira">
+    <div><p class="sobre">Sabores</p><h3>Cozinha gourmet</h3><p>Longa bancada, churrasqueira, forno e geladeira, abertos para a sala de jantar.</p></div>
+  </article>
+  <article>
+    <img loading="lazy" src="fotos/suite-casal.webp" alt="Quarto com cama de casal e mosquiteiro">
+    <div><p class="sobre">Descanso</p><h3>Quartos</h3><p>Ambientes claros e tranquilos, com cama de casal com mosquiteiro ou camas de solteiro.</p></div>
+  </article>
+</section>
+
+<section class="faixa">
+  <img loading="lazy" src="fotos/piscina-noite.webp" alt="Piscina iluminada à noite">
+  <blockquote>Quando o sol se põe, a casa acende.</blockquote>
+</section>
+
+<section id="galeria" class="galeria">
+  <p class="sobre">Galeria</p>
+  <h2>Conheça cada canto</h2>
+  <div class="grade"></div>
+</section>
+
+<section id="reserva" class="reserva">
+  <div>
+    <p class="sobre">Reserva</p>
+    <h2>Quando você vem?</h2>
+    <p>Envie as datas e o número de hóspedes. Respondemos com disponibilidade e valores pelo WhatsApp.</p>
+  </div>
+  <form>
+    <label>Nome<input name="nome" required autocomplete="name"></label>
+    <div class="duo">
+      <label>Chegada<input type="date" name="chegada" required></label>
+      <label>Saída<input type="date" name="saida" required></label>
+    </div>
+    <label>Hóspedes<input type="number" name="hospedes" min="1" required></label>
+    <label>Mensagem<textarea name="msg" rows="3"></textarea></label>
+    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+    <p class="aviso" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>Casa em Trancoso · Bahia · Brasil</footer>
+
+<dialog class="lightbox">
+  <button data-a="x" aria-label="Fechar">×</button>
+  <button data-a="-1" aria-label="Foto anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button data-a="1" aria-label="Próxima foto">›</button>
+</dialog>
+<script src="site.js"></script>
+</body>
+</html>

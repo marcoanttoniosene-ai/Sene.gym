@@ -1,5 +1,5 @@
 // Número que recebe as reservas: só dígitos, com 55 + DDD. Ex.: 5573999999999
-const WHATSAPP = '';
+const WHATSAPP = '5564984797674';
 
 const fotos = [
   ['fachada','Casa, piscina e jardim'],['living','Living com pé-direito duplo'],
@@ -53,6 +53,6 @@ form.onsubmit = e => {
   if (d.saida <= d.chegada) return aviso.textContent = 'A saída precisa ser depois da chegada.';
   if (!WHATSAPP) return aviso.textContent = 'O WhatsApp de reservas ainda não foi configurado.';
   aviso.textContent = '';
-  const texto = `Olá! Sou ${d.nome} e tenho interesse na casa em Trancoso.\nChegada: ${br(d.chegada)}\nSaída: ${br(d.saida)}\nHóspedes: ${d.hospedes}${d.msg ? '\n' + d.msg : ''}`;
+  const texto = `Olá! Sou ${d.nome} e tenho interesse na Casa Altos de Trancoso.\nChegada: ${br(d.chegada)}\nSaída: ${br(d.saida)}\nHóspedes: ${d.hospedes}${d.msg ? '\n' + d.msg : ''}`;
   location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 };

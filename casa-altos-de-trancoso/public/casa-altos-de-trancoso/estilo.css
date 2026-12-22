@@ -127,3 +127,4 @@ footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-
 .mapa h2{font-size:1.6rem;margin:0}
 .mapa .olho{margin-bottom:.2rem}
 .mapa>small{position:absolute;right:.5rem;bottom:.5rem;background:#000a;border-radius:6px;padding:0 .5rem;font-size:.7rem}
+@media(max-width:560px){header{gap:.5rem}header .marca{font-size:.85rem;letter-spacing:.08em}header .marca small{letter-spacing:.2em}.menu{flex-shrink:0}}

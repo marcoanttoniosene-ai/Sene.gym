@@ -3,94 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casa em Trancoso · Aluguel por temporada</title>
+<title>Casa Trancoso · Aluguel por temporada</title>
 <meta name="description" content="Casa para temporada em Trancoso, Bahia: piscina, área gourmet, jardim tropical e campo de areia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header id="topo">
-  <a class="marca" href="#inicio">Casa <em>Trancoso</em></a>
+<header>
+  <a class="marca" href="#inicio">CASA TRANCOSO<small>Temporada na Bahia</small></a>
   <button class="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   <nav id="nav">
-    <a href="#casa">A casa</a>
-    <a href="#ambientes">Ambientes</a>
-    <a href="#galeria">Galeria</a>
-    <a href="#reserva" class="btn pequeno">Reservar</a>
+    <a href="#inicio">Início</a><a href="#casa">A casa</a><a href="#confortos">Confortos</a><a href="#espacos">Espaços</a><a href="#galeria">Galeria</a><a href="#reserva">Contato</a>
   </nav>
+  <a href="#reserva" class="pilula topo-cta">Reservar <i>→</i></a>
 </header>
 
 <main>
 <section class="hero" id="inicio">
-  <img src="fotos/piscina-dia.webp" srcset="fotos/piscina-dia-p.webp 700w, fotos/piscina-dia.webp 1600w" sizes="100vw" alt="Piscina com deck e a casa ao fundo">
-  <div class="hero-texto">
-    <p class="sobre">Trancoso · Bahia</p>
-    <h1>Dias lentos,<br><em>entre o verde e a água</em></h1>
-    <p>Casa de temporada com piscina, área gourmet e jardim tropical.</p>
-    <a class="btn" href="#reserva">Consultar disponibilidade</a>
-  </div>
-</section>
-
-<section class="intro" id="casa">
-  <p class="sobre">A casa</p>
-  <h2>Madeira, palha e luz natural</h2>
-  <p>Pé-direito alto, grandes troncos de madeira e panos de vidro que abrem a sala para o jardim. O pergolado de palha filtra o sol e desenha sombras pela casa ao longo do dia.</p>
-  <ul class="destaques">
-    <li><strong>Piscina</strong><span>com prainha e deck</span></li>
-    <li><strong>Área gourmet</strong><span>com churrasqueira</span></li>
-    <li><strong>Mesa grande</strong><span>em madeira maciça</span></li>
-    <li><strong>Campo de areia</strong><span>com gol e rede de proteção</span></li>
+  <img class="fundo" src="fotos/piscina-dia.webp" alt="Piscina com deck e a casa ao fundo">
+  <h1><span>TRANCOSO</span><small>Casa de temporada · Bahia</small></h1>
+  <div class="frase"><p>Dias lentos.<br>Noites acesas.</p><small>A casa inteira para quem você ama.</small></div>
+  <a class="pilula ver" href="#espacos">Ver a casa <i>→</i></a>
+  <ul class="selos">
+    <li><strong>Piscina</strong>com prainha e deck</li>
+    <li><strong>Campo</strong>de areia na própria casa</li>
+    <li><strong>Trancoso</strong>sul da Bahia</li>
   </ul>
 </section>
 
-<section id="ambientes" class="ambientes">
-  <article>
+<section class="sobre-casa bloco" id="casa">
+  <div>
+    <p class="olho">A casa</p>
+    <h2>Feita para estar junto.<br>Pensada nos detalhes.</h2>
+    <p>Grandes troncos de madeira, telhado alto e panos de vidro que abrem a sala para o verde. A palha filtra o sol e a casa muda de luz ao longo do dia.</p>
+    <ul class="pilares">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 12a2 2 0 014 0v2h12v-2a2 2 0 014 0v6H2zM5 18v2M19 18v2"/></svg><strong>Espaço de sobra</strong>Ambientes integrados.</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2M2 20c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2M8 14V5a2 2 0 014 0M16 14V5a2 2 0 014 0M8 9h8"/></svg><strong>Dentro e fora</strong>Sala, deck e jardim.</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 002 2v9M11 3v7a2 2 0 01-2 2M9 3v6M17 21V3c-3 2-3 8 0 11"/></svg><strong>Encontros</strong>Cozinhar, sentar, ficar.</li>
+    </ul>
+    <a class="pilula linha" href="#confortos">Conhecer os confortos <i>→</i></a>
+  </div>
+  <figure>
     <img loading="lazy" src="fotos/sala-teto.webp" alt="Sala de estar com telhado alto de madeira">
-    <div><p class="sobre">Estar</p><h3>Sala integrada</h3><p>Sofás amplos, mesa de centro em tronco e vista para o jardim de todos os lados.</p></div>
-  </article>
-  <article>
-    <img loading="lazy" src="fotos/cozinha.webp" alt="Cozinha gourmet com bancada preta e churrasqueira">
-    <div><p class="sobre">Sabores</p><h3>Cozinha gourmet</h3><p>Longa bancada, churrasqueira, forno e geladeira, abertos para a sala de jantar.</p></div>
-  </article>
-  <article>
-    <img loading="lazy" src="fotos/suite-casal.webp" alt="Quarto com cama de casal e mosquiteiro">
-    <div><p class="sobre">Descanso</p><h3>Quartos</h3><p>Ambientes claros e tranquilos, com cama de casal com mosquiteiro ou camas de solteiro.</p></div>
-  </article>
+    <figcaption><strong>Trancoso</strong>Pé na terra,<br>cabeça leve.</figcaption>
+  </figure>
 </section>
 
-<section class="faixa">
+<section class="confortos bloco" id="confortos">
+  <div><p class="olho">Confortos</p><h2>Tudo para não precisar sair.</h2></div>
+  <div class="cartoes"><button class="cartao" data-foto="piscina-dia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2M2 20c2 0 2-2 5-2s3 2 5 2 2-2 5-2 3 2 5 2M8 14V5a2 2 0 014 0M16 14V5a2 2 0 014 0M8 9h8"/></svg><strong>Piscina</strong><span>Deck, prainha e espreguiçadeiras para o dia inteiro.</span><b>→</b></button><button class="cartao" data-foto="cozinha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-13-3 2-5 5-5 8-1-1-2-2-2-3-1 2-2 4-2 8 0 4 3 7 7 7z"/></svg><strong>Gourmet</strong><span>Churrasqueira e bancada longa, abertas para a sala.</span><b>→</b></button><button class="cartao" data-foto="mesa-posta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 002 2v9M11 3v7a2 2 0 01-2 2M9 3v6M17 21V3c-3 2-3 8 0 11"/></svg><strong>Mesa grande</strong><span>Madeira maciça para juntar todo mundo.</span><b>→</b></button><button class="cartao" data-foto="living"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V8a2 2 0 012-2h12a2 2 0 012 2v3M2 12a2 2 0 014 0v2h12v-2a2 2 0 014 0v6H2zM5 18v2M19 18v2"/></svg><strong>Estar</strong><span>Salas amplas, com o jardim em volta.</span><b>→</b></button><button class="cartao" data-foto="suite-casal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V6M3 16h18v4M21 16v-3a3 3 0 00-3-3h-7v6M5 10h4v3H5z"/></svg><strong>Quartos</strong><span>Camas de casal com mosquiteiro e de solteiro.</span><b>→</b></button><button class="cartao" data-foto="campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.5 4h-5L8 11zM12 8V3M16 11l5-2M14.500 15l3 4M9.500 15l-3 4M8 11L3 9"/></svg><strong>Campo</strong><span>Areia, gol e rede para o jogo da tarde.</span><b>→</b></button></div>
+</section>
+
+<section class="espacos bloco" id="espacos">
+  <div class="cabeca"><div><p class="olho">Espaços</p><h2>Cantos que contam<br>as suas férias.</h2></div><a class="pilula linha" href="#galeria">Ver todas as fotos <i>→</i></a></div>
+  <div class="quatro"><button data-foto="jardim-lateral"><img loading="lazy" src="fotos/jardim-lateral.webp" alt="Jardim tropical"><span>Jardim tropical</span></button><button data-foto="mesa-piscina"><img loading="lazy" src="fotos/mesa-piscina.webp" alt="Mesa posta"><span>Mesa posta</span></button><button data-foto="varanda-noite"><img loading="lazy" src="fotos/varanda-noite.webp" alt="Varanda à noite"><span>Varanda à noite</span></button><button data-foto="suite-solteiro"><img loading="lazy" src="fotos/suite-solteiro.webp" alt="Quarto de solteiro"><span>Quarto de solteiro</span></button></div>
+</section>
+
+<section class="destaque bloco">
+  <div>
+    <p class="olho">Quando anoitece</p>
+    <h2>A piscina acende.<br>A conversa continua.</h2>
+    <p>Luz na água, a casa toda aberta para o deck e a noite de Trancoso em volta.</p>
+    <ul><li>Local: Trancoso, Bahia</li><li>Aluguel por temporada</li></ul>
+    <a class="pilula linha" href="#reserva">Consultar datas <i>→</i></a>
+  </div>
   <img loading="lazy" src="fotos/piscina-noite.webp" alt="Piscina iluminada à noite">
-  <blockquote>Quando o sol se põe, a casa acende.</blockquote>
 </section>
 
-<section id="galeria" class="galeria">
-  <p class="sobre">Galeria</p>
-  <h2>Conheça cada canto</h2>
+<section class="passos bloco">
+  <div><p class="olho">Como reservar</p><h2>Simples e direto.</h2></div>
+  <ol>
+    <li><strong>Escolha as datas</strong>Preencha o formulário com chegada, saída e hóspedes.</li>
+    <li><strong>Converse no WhatsApp</strong>Receba disponibilidade, valores e condições.</li>
+    <li><strong>Confirme e venha</strong>Datas acertadas, é só fazer as malas.</li>
+  </ol>
+</section>
+
+<section class="galeria bloco" id="galeria">
+  <p class="olho">Galeria</p><h2>Conheça cada canto.</h2>
   <div class="grade"></div>
 </section>
 
-<section id="reserva" class="reserva">
+<section class="reserva bloco" id="reserva">
   <div>
-    <p class="sobre">Reserva</p>
-    <h2>Quando você vem?</h2>
-    <p>Envie as datas e o número de hóspedes. Respondemos com disponibilidade e valores pelo WhatsApp.</p>
+    <p class="olho">Contato</p>
+    <h2>Vamos criar a sua<br>temporada em Trancoso.</h2>
+    <p>Envie as datas e o número de hóspedes.</p>
+    <img loading="lazy" src="fotos/sala-noite.webp" alt="Sala de estar à noite">
   </div>
   <form>
     <label>Nome<input name="nome" required autocomplete="name"></label>
-    <div class="duo">
-      <label>Chegada<input type="date" name="chegada" required></label>
-      <label>Saída<input type="date" name="saida" required></label>
-    </div>
+    <div class="duo"><label>Chegada<input type="date" name="chegada" required></label><label>Saída<input type="date" name="saida" required></label></div>
     <label>Hóspedes<input type="number" name="hospedes" min="1" required></label>
     <label>Mensagem<textarea name="msg" rows="3"></textarea></label>
-    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+    <button class="pilula" type="submit">Enviar pelo WhatsApp <i>→</i></button>
     <p class="aviso" role="status"></p>
   </form>
 </section>
 </main>
 
-<footer>Casa em Trancoso · Bahia · Brasil</footer>
+<footer><span class="marca">CASA TRANCOSO</span><span>Trancoso · Bahia · Brasil</span><a href="#inicio">Voltar ao topo ↑</a></footer>
 
 <dialog class="lightbox">
   <button data-a="x" aria-label="Fechar">×</button>

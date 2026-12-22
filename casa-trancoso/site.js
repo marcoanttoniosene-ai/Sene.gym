@@ -38,6 +38,10 @@ box.onclick = e => {
 };
 box.onkeydown = e => { if (e.key === 'ArrowLeft') mostra(atual-1); if (e.key === 'ArrowRight') mostra(atual+1); };
 
+document.querySelectorAll('[data-foto]').forEach(b => b.onclick = () => {
+  mostra(fotos.findIndex(f => f[0] === b.dataset.foto)); box.showModal();
+});
+
 const form = $('form'), {chegada, saida} = form.elements;
 const hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
 chegada.min = saida.min = hoje.toISOString().slice(0,10);

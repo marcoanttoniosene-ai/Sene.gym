@@ -184,3 +184,35 @@ input,textarea{background:#00000059;border-color:#ffffff24}
 nav a:first-child{background:linear-gradient(135deg,#fff,#bfbfc2)}
 h2{background:linear-gradient(100deg,#fff 30%,#8e8e93);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 @media(max-width:560px){form{padding:1rem}.quatro span{inset:auto .3rem .3rem;padding:.35rem .55rem}}
+
+/* Versão B, aprovada: texto simples, sem linhas retas */
+body{font-family:Karla,system-ui,sans-serif}
+h2,.marca,.cartao strong,.sobre-casa figcaption,.passos li::before{font-family:Newsreader,Georgia,serif}
+/* título liso, sem degradê no texto */
+h2{background:none;color:var(--texto);-webkit-background-clip:border-box;background-clip:border-box}
+h1 span{font:400 11vw/1 Newsreader,Georgia,serif;background:none;color:#f2f2f2;letter-spacing:0}
+h1 small{font-family:Karla,sans-serif;letter-spacing:.04em;text-transform:none;font-size:clamp(.95rem,1.6vw,1.25rem);margin-top:.4rem}
+.marca{letter-spacing:.02em}
+.marca small{letter-spacing:.04em;text-transform:none;font-size:.7rem}
+/* sem riscos retos entre as faixas nem contornos */
+.bloco,.mapa{border:0}
+header.solido,header.aberto{box-shadow:none}
+.sobre-casa,.destaque,.reserva,.passos{background:none}
+.selos li,.sobre-casa figcaption,.mapa>div,.cartao,.passos li,form,.quatro span{border:0;box-shadow:none}
+.cartao:hover{border:0}
+input,textarea{border:0;background:#ffffff12}
+/* formas mais simples */
+.pilula,.pilula.linha{border-radius:8px;padding:.7rem 1.2rem;border:0;box-shadow:none}
+.pilula{background:#ededed}
+.pilula.linha{background:#ffffff14}
+nav a{border-radius:6px}
+nav a:first-child{background:none;color:inherit}
+.destaque li::before{content:none}
+.passos li::before{content:counter(p) '.';font-size:1.4rem}
+@media(max-width:900px){h1 span{font-size:16vw}}
+@media(max-width:560px){
+  .pilula,.pilula.linha{padding:.5rem .85rem}
+  .pilula.topo-cta{padding:.45rem .7rem}
+}
+.frase{max-width:min(36vw,30rem)}
+@media(max-width:900px){.frase{max-width:none}}

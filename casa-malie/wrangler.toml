@@ -1,0 +1,12 @@
+name = "casa-malie"
+compatibility_date = "2026-12-01"
+account_id = "b34148dd5ac47b733f4a09915fcef668"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "corretor.sene.eco.br/casa-malie", zone_name = "sene.eco.br" },
+  { pattern = "corretor.sene.eco.br/casa-malie/*", zone_name = "sene.eco.br" },
+]
+
+[assets]
+directory = "./public"

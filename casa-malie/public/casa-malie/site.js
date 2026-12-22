@@ -53,6 +53,6 @@ form.onsubmit = e => {
   if (d.saida <= d.chegada) return aviso.textContent = 'A saída precisa ser depois da chegada.';
   if (!WHATSAPP) return aviso.textContent = 'O WhatsApp de reservas ainda não foi configurado.';
   aviso.textContent = '';
-  const texto = `Olá! Sou ${d.nome} e tenho interesse na Casa Altos de Trancoso.\nChegada: ${br(d.chegada)}\nSaída: ${br(d.saida)}\nHóspedes: ${d.hospedes}${d.msg ? '\n' + d.msg : ''}`;
+  const texto = `Olá! Sou ${d.nome} e tenho interesse na Casa Malie.\nChegada: ${br(d.chegada)}\nSaída: ${br(d.saida)}\nHóspedes: ${d.hospedes}${d.msg ? '\n' + d.msg : ''}`;
   location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 };

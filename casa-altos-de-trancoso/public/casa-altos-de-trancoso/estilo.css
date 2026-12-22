@@ -128,3 +128,41 @@ footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-
 .mapa .olho{margin-bottom:.2rem}
 .mapa>small{position:absolute;right:.5rem;bottom:.5rem;background:#000a;border-radius:6px;padding:0 .5rem;font-size:.7rem}
 @media(max-width:560px){header{gap:.5rem}header .marca{font-size:.85rem;letter-spacing:.08em}header .marca small{letter-spacing:.2em}.menu{flex-shrink:0}}
+/* Celular: botões, ícones e cartões menores */
+@media(max-width:560px){
+  body{font-size:.88rem}
+  header{padding:.7rem 4vw}
+  .pilula{font-size:.74rem;gap:.55rem;padding:.25rem .25rem .25rem .85rem}
+  .pilula i{width:1.5rem;height:1.5rem;font-size:.75rem}
+  .pilula.topo-cta{font-size:.68rem;padding:.2rem .2rem .2rem .7rem;gap:.4rem}
+  .topo-cta i{width:1.35rem;height:1.35rem}
+  .menu{width:36px;height:36px}
+  h2{font-size:1.55rem}
+  .olho{font-size:.6rem}
+  svg{width:19px;height:19px}
+  .bloco{padding:2.6rem 5vw}
+  .frase p{font-size:1.15rem}
+  .selos li{font-size:.66rem;padding:.45rem .55rem;border-radius:10px;line-height:1.4}
+  .selos strong{font-size:.85rem}
+  .pilares{font-size:.7rem;gap:.6rem;margin:1.3rem 0}
+  .pilares strong{font-size:.76rem}
+  .sobre-casa figure>img{height:300px}
+  .sobre-casa figcaption{padding:.6rem .85rem;font-size:.72rem}
+  .sobre-casa figcaption strong{font-size:1.35rem}
+  .cartoes{grid-template-columns:repeat(3,1fr);gap:.45rem}
+  .cartao{padding:.65rem .55rem;gap:.35rem;border-radius:10px;align-items:center;text-align:center}
+  .cartao strong{font-size:.9rem}
+  .cartao span,.cartao b{display:none}
+  .quatro{gap:.5rem}
+  .quatro span{font-size:.72rem;padding:1.4rem .6rem .5rem}
+  .destaque ul{font-size:.75rem;margin:.8rem 0 1.2rem}
+  .passos{gap:.8rem}
+  .passos ol{gap:.45rem}
+  .passos li{display:grid;grid-template-columns:2rem 1fr;column-gap:.6rem;padding:.65rem .8rem;font-size:.72rem;border-radius:10px}
+  .passos li::before{grid-row:span 2;font-size:1.3rem}
+  .passos strong{font-size:.82rem}
+  .reserva>div>img{height:170px;margin-top:1rem}
+  form{gap:.7rem}
+  label{font-size:.72rem}
+  input,textarea{padding:.5rem .7rem;border-radius:8px}
+}

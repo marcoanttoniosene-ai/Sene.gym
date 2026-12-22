@@ -1,4 +1,5 @@
 name = "casa-malie"
+main = "worker.js"
 compatibility_date = "2026-12-01"
 account_id = "b34148dd5ac47b733f4a09915fcef668"
 workers_dev = false
@@ -8,5 +9,12 @@ routes = [
   { pattern = "corretor.sene.eco.br/casa-malie/*", zone_name = "sene.eco.br" },
 ]
 
-[assets]
-directory = "./public"
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.css", "**/public/**/*.js"]
+fallthrough = false
+
+[[rules]]
+type = "Data"
+globs = ["**/*.webp"]
+fallthrough = false

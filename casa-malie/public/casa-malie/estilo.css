@@ -166,3 +166,21 @@ footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-
   label{font-size:.72rem}
   input,textarea{padding:.5rem .7rem;border-radius:8px}
 }
+
+/* Vidro fosco e degradê, como nos outros sites, em cinza e preto */
+:root{--vidro:linear-gradient(135deg,#ffffff1c,#ffffff08 55%,#ffffff03);--fosco:blur(16px) saturate(140%);--luz:inset 0 1px 0 #ffffff24,0 24px 48px -28px #000}
+body{background:radial-gradient(60vw 60vw at 100% 0,#46464a80,transparent 65%),radial-gradient(55vw 55vw at 0 45%,#3a3a3e73,transparent 70%),radial-gradient(60vw 60vw at 100% 100%,#44444866,transparent 70%),#050505}
+.sobre-casa,.destaque,.reserva{background:linear-gradient(160deg,#ffffff0d,#ffffff03 50%,#0000)}
+.passos{background:linear-gradient(120deg,#ffffff12,#ffffff03 45%,#ffffff0a)}
+header.solido,header.aberto{background:#08080899;backdrop-filter:var(--fosco);-webkit-backdrop-filter:var(--fosco)}
+header.aberto nav{background:#0b0b0cf5}
+.selos li,.sobre-casa figcaption,.mapa>div,.cartao,.passos li,form,.quatro span{background:var(--vidro);backdrop-filter:var(--fosco);-webkit-backdrop-filter:var(--fosco);border:1px solid #ffffff2b;box-shadow:var(--luz)}
+.sobre-casa figcaption,.mapa>div{background:linear-gradient(135deg,#2a2a2db3,#0a0a0a99)}
+.quatro span{inset:auto .5rem .5rem;border-radius:10px;padding:.5rem .8rem}
+form{padding:1.6rem;border-radius:18px}
+input,textarea{background:#00000059;border-color:#ffffff24}
+.pilula{background:linear-gradient(135deg,#fff,#bfbfc2);border-color:#ffffff80;box-shadow:0 10px 24px -14px #000}
+.pilula.linha{background:var(--vidro);backdrop-filter:var(--fosco);-webkit-backdrop-filter:var(--fosco);border-color:#ffffff47}
+nav a:first-child{background:linear-gradient(135deg,#fff,#bfbfc2)}
+h2{background:linear-gradient(100deg,#fff 30%,#8e8e93);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+@media(max-width:560px){form{padding:1rem}.quatro span{inset:auto .3rem .3rem;padding:.35rem .55rem}}

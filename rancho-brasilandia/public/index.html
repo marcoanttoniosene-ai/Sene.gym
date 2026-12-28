@@ -229,7 +229,7 @@ input::placeholder{color:var(--mute)}
       </div>
       <div class="stepper"><button type="button" id="minus" aria-label="Menos pessoas">−</button><span class="lbl"><output id="pp">10</output> pessoas</span><button type="button" id="plus" aria-label="Mais pessoas">+</button></div>
       <div class="field name"><label for="nm">Seu nome</label><input type="text" id="nm" placeholder="Como podemos te chamar?"></div>
-      <p class="small">Fim de ano e Carnaval têm valores de temporada. Mínimo de 2 diárias.</p>
+      <p class="small">Natal, virada de ano, Carnaval e Páscoa têm valor de temporada. Mínimo de 2 diárias.</p>
     </div>
     <div>
       <div class="quote" id="quote" aria-live="polite"></div>
@@ -259,17 +259,19 @@ input::placeholder{color:var(--mute)}
 const WA='5564992418648'; // número do anúncio atual; trocar se for outro
 const BASE_PEAK=1562.5, BASE_REG=800, CLEAN=250, MAXP=10, MINN=2;
 const $=s=>document.querySelector(s), brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-// temporada: 22/dez a 04/jan e Carnaval (noites de sexta a terça). Cada data vale pela noite.
+// temporada: 22/dez a 04/jan, Páscoa e Carnaval (noites de sexta a terça). Cada data vale pela noite.
 const easter=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,
   l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,m=(a+11*h+22*l)/451|0,k=h+l-7*m+114;return new Date(y,(k/31|0)-1,k%31+1)};
 const isCarnaval=d=>{const t=easter(d.getFullYear());t.setDate(t.getDate()-47);const x=Math.round((d-t)/864e5);return x>=-4&&x<=0};
 const isFimDeAno=d=>{const m=d.getMonth(),n=d.getDate();return (m==11&&n>=22)||(m==0&&n<=4)};
-const isPeak=d=>isFimDeAno(d)||isCarnaval(d);
+// Páscoa: noites de quinta a sábado (saída no domingo)
+const isPascoa=d=>{const x=Math.round((d-easter(d.getFullYear()))/864e5);return x>=-3&&x<=-1};
+const isPeak=d=>isFimDeAno(d)||isCarnaval(d)||isPascoa(d);
 // nome da festa só aparece se a estadia incluir a noite dela
 const festa=d=>{const m=d.getMonth(),n=d.getDate();
   if(m==11&&(n==24||n==25))return 'Natal';
   if((m==11&&n>=30)||(m==0&&n==1))return 'Réveillon';
-  return isCarnaval(d)?'Carnaval':null};
+  return isCarnaval(d)?'Carnaval':isPascoa(d)?'Páscoa':null};
 const factor=p=>0.7+0.03*p; // 10 pessoas = 100%
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};

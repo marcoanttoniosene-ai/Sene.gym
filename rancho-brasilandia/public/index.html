@@ -8,7 +8,7 @@
 <meta property="og:title" content="Rancho Brasilândia · Temporada no Rio dos Bois">
 <meta property="og:description" content="Pôr do sol no lago, piscina aquecida e varanda gourmet. Simule sua temporada em segundos.">
 <meta property="og:image" content="m/sol-raios.jpg">
-<meta name="theme-color" content="#3b0d1c">
+<meta name="theme-color" content="#0b0b0d">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-180.png">
@@ -144,6 +144,35 @@ label,.lbl{display:block;font-size:.75rem;font-weight:700;color:var(--mudo);line
 }
 @media(max-width:360px){.tab{font-size:.6rem}.sale ul{grid-template-columns:1fr}.field{padding:8px 10px}.top .brand{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+</style>
+<style id="tema">:root{--bg:#0b0b0d;--surf:#161619;--surf2:#222227;--ink:#f7f3ea;--mute:#a7a299;--ouro:#f0dca6;--metal:linear-gradient(135deg,#c9a45c,#f0dca6 50%,#c29a50);--on:#17120a;--panel:linear-gradient(160deg,#242127,#141316);--side:#121214;color-scheme:dark}
+/* tema premium */
+body{background:var(--bg);color:var(--ink)}
+.card{background:var(--surf);box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.field,.stepper,.sale li{background:var(--surf2)}
+.field input,.field select,.stepper .lbl,select option{color:var(--ink)}
+select option{background:var(--surf)}
+label,.lbl,.item p,.small{color:var(--mute)}
+.btn,.btn.claro,.stepper button,.top a,.item i,.badge{background:var(--metal);color:var(--on)}
+.side{background:var(--side);color:#f7f3ea}
+.side .brand{color:var(--ouro)}
+.tab[aria-current]{background:var(--metal);color:var(--on)}
+.stats div,.quote{background:var(--panel);color:#f7f3ea}
+.stats b,.quote .tot b,.err{color:var(--ouro)}
+.quote .small{color:#f7f3ea}
+.price{color:var(--ink)}
+.sec a{color:var(--ouro)}
+.pill{background:rgba(12,11,13,.78);color:#f7f3ea;backdrop-filter:blur(8px)}
+.hero::after,.banner::after{background:linear-gradient(transparent 30%,rgba(8,7,10,.92))}
+.modal button{background:#fff;color:#141210}
+.modal{background:rgba(6,6,8,.95)}
+:focus-visible{outline-color:var(--ouro)}
+input::placeholder{color:var(--mute)}
+@media(max-width:940px){
+ .side{background:var(--surf);color:var(--mute);box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+ .top{background:var(--bg)}.top .brand{color:var(--ink)}
+ .tab[aria-current]{background:var(--metal);color:var(--on)}
+}
 </style>
 </head>
 <body>

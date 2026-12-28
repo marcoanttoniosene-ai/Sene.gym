@@ -6,3 +6,8 @@ Site estático do Worker `rancho` na Cloudflare. Publicar somente com ordem do d
 - Temporada: noites de 22/dez a 04/jan e Carnaval (sexta a terça). R$ 1.562,50 por diária (10 pessoas).
 - Fora de temporada: R$ 800,00 por diária (10 pessoas).
 - Fator por pessoas: 0,7 + 0,03 × pessoas. Limpeza: R$ 250,00. Mínimo de 2 diárias.
+
+## Publicação
+- A versão publicada em 28/12/2026 foi enviada pela API: fotos como arquivos estáticos e as demais páginas dentro do Worker.
+  Um `npx wrangler deploy` desta pasta publica o mesmo conteúdo, só como arquivos estáticos.
+- Versão anterior (para voltar atrás): `e42c7742-4ee6-4381-8329-e00d53267134`.

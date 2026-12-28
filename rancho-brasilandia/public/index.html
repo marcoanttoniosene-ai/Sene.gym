@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rancho Brasilândia · Temporada no Rio dos Bois</title>
+<meta name="description" content="Rancho à beira do lago em Inaciolândia, Goiás. 3 quartos climatizados, piscina aquecida, varanda gourmet e acesso ao rio. Simule sua temporada.">
+<meta property="og:title" content="Rancho Brasilândia · Temporada no Rio dos Bois">
+<meta property="og:description" content="Pôr do sol no lago, piscina aquecida e varanda gourmet. Simule sua temporada em segundos.">
+<meta property="og:image" content="m/sol-raios.jpg">
+<meta name="theme-color" content="#0b1a15">
+<style>@font-face{font-family:'EB Garamond';src:url(f/eb-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url(f/eb-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'EB Garamond';src:url(f/eb-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Jost';src:url(f/jost-latin-300-normal.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url(f/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url(f/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+
+:root{--noite:#0b1a15;--verde:#122a22;--marfim:#f4efe4;--papel:#fbf9f4;--tinta:#1c2420;--mudo:#66675f;
+--ouro:#b3924f;--ouro-claro:#dcc48c;--ouro-texto:#7d6229;--linha:#ddd3bd;--linha-escura:rgba(220,196,140,.28);
+--metal:linear-gradient(135deg,#a98644 0%,#e8d5a3 48%,#b8964f 100%);--r:2px;--sec:128px;
+--serif:'EB Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--papel);color:var(--tinta);font:300 1.02rem/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.3rem,4.4vw,3.7rem)}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{display:flex;align-items:center;gap:14px;font:500 .72rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro-texto);margin-bottom:20px}
+.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:var(--ouro)}
+.title{max-width:760px;margin:0 auto 64px;text-align:center}
+.title .eyebrow{justify-content:center}
+.title p{color:var(--mudo);margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 36px;background:var(--metal);color:var(--noite);border:0;border-radius:var(--r);font:500 .76rem var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:filter .3s,background-color .3s,color .3s}
+.btn:hover{filter:brightness(1.08)}
+.btn.line{background:none;border:1px solid var(--ouro);color:inherit}
+.btn.line:hover{background:var(--ouro);color:var(--noite)}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:38px;width:100%;background:var(--noite);color:var(--marfim);border:0;border-bottom:1px solid var(--linha-escura);font:300 .84rem var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;white-space:nowrap}
+.topbar b{font-weight:500;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro-claro)}
+nav{position:fixed;top:38px;left:0;right:0;z-index:50;color:var(--marfim);border-bottom:1px solid rgba(244,239,228,.2);transition:background .35s,border-color .35s}
+nav.scrolled{background:rgba(11,26,21,.95);backdrop-filter:blur(12px);border-color:var(--linha-escura)}
+nav .wrap{height:76px;display:flex;justify-content:space-between;align-items:center}
+.logo{font:500 1.55rem var(--serif);letter-spacing:.04em;white-space:nowrap}
+.navr{display:flex;align-items:center;gap:40px}
+.navr a{font:400 .72rem var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.navr a:hover{color:var(--ouro-claro)}
+.navr .btn{min-height:42px;padding:0 24px}
+
+.hero{position:relative;min-height:max(700px,100svh);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--marfim);padding:160px 0 64px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,21,.72),rgba(11,26,21,.3) 40%,rgba(11,26,21,.88))}
+.hero .in{position:relative;z-index:2;width:100%}
+.hero .eyebrow{justify-content:center;color:var(--ouro-claro)}
+.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);max-width:900px;margin:0 auto 24px}
+.hero p{max-width:560px;margin:0 auto 44px;font-size:1.12rem}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 220px;max-width:940px;margin:0 auto;background:var(--papel);color:var(--tinta);border:1px solid var(--ouro);border-radius:var(--r);padding:8px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.bar>div{padding:8px 22px;border-right:1px solid var(--linha);min-width:0}
+.bar>div:nth-child(3){border-right:0}
+.bar label,label.l{display:block;font:500 .66rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro-texto);margin-bottom:4px}
+.bar input,.bar select{width:100%;min-width:0;height:30px;border:0;background:none;font:400 1rem var(--sans);color:var(--tinta)}
+.bar .btn{padding:0 12px;min-height:66px}
+.hint{margin-top:18px;font-size:.86rem;letter-spacing:.04em;opacity:.85}
+
+section{padding:var(--sec) 0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.frame{position:relative;padding:14px;border:1px solid var(--ouro)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.intro .eyebrow::before{display:none}
+.intro h2{margin-bottom:28px}
+.intro p{color:var(--mudo);margin-bottom:18px}
+.specs{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:34px;border-top:1px solid var(--linha)}
+.specs li{padding:14px 0;border-bottom:1px solid var(--linha);font-weight:400;font-size:.94rem}
+
+.gal{background:var(--marfim)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bento figure{position:relative;overflow:hidden;cursor:zoom-in;height:280px;border-radius:var(--r)}
+.bento .big{grid-column:span 2;height:420px}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.bento figure:hover img{transform:scale(1.05)}
+.bento figure::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(11,26,21,.75));pointer-events:none}
+.bento figcaption{position:absolute;left:0;right:0;bottom:16px;z-index:1;text-align:center;color:var(--marfim);font:400 1.25rem var(--serif);letter-spacing:.03em;pointer-events:none}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
+.feat>div{padding:48px 36px;text-align:center;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);transition:background .35s}
+.feat>div:hover{background:#fff}
+.feat svg{width:38px;height:38px;margin:0 auto 22px;display:block;fill:none;stroke:var(--ouro);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:1.65rem;font-weight:500;margin-bottom:10px}
+.feat p{color:var(--mudo);font-size:.95rem;max-width:280px;margin:0 auto}
+
+.rates{background:var(--verde);color:var(--marfim);text-align:center}
+.rates .eyebrow,.sale-card .eyebrow{color:var(--ouro-claro)}
+.rates .title p{color:rgba(244,239,228,.75)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto 52px;border-block:1px solid var(--linha-escura)}
+.facts div{padding:30px 16px;border-right:1px solid var(--linha-escura)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:400 2.1rem/1.2 var(--serif);color:var(--ouro-claro)}
+.facts span{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
+.note{font-size:.86rem;opacity:.7;margin-top:22px}
+
+.sale-card{display:grid;grid-template-columns:1fr 1fr;background:var(--noite);color:var(--marfim);border-radius:var(--r)}
+.sale-card>img{width:100%;height:100%;min-height:460px;object-fit:cover}
+.sale-card>div{align-self:center;text-align:center;padding:56px 48px}
+.sale-card .eyebrow{justify-content:center}
+.sale-card p{color:rgba(244,239,228,.75);margin:22px auto 34px;max-width:420px}
+
+.final{position:relative;overflow:hidden;text-align:center;color:var(--marfim);padding:170px 0}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final::before{content:"";position:absolute;inset:0;background:rgba(11,26,21,.6);z-index:1}
+.final .wrap{position:relative;z-index:2}
+.final h2{font-size:clamp(2.5rem,5.4vw,4.4rem);max-width:760px;margin:0 auto 40px}
+footer{background:var(--noite);color:var(--marfim);text-align:center;padding:64px 20px}
+footer .logo{display:block;margin-bottom:4px}
+footer p{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro-claro);margin-bottom:28px}
+footer button{background:none;border:0;border-bottom:1px solid var(--ouro);color:inherit;font:300 .9rem var(--sans);padding:4px 0;cursor:pointer}
+
+.modal{position:fixed;inset:0;z-index:100;background:rgba(11,26,21,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.box{background:var(--papel);width:100%;max-width:540px;max-height:94vh;overflow-y:auto;padding:44px 40px;position:relative;border-top:3px solid var(--ouro);border-radius:var(--r);animation:up .4s cubic-bezier(.2,.8,.2,1)}
+.box.wide{max-width:680px;padding:0}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1}}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:1px solid var(--linha);border-radius:var(--r);background:var(--papel);color:var(--tinta);font:300 1.5rem/1 var(--sans);cursor:pointer;z-index:3}
+.box .eyebrow{justify-content:center;margin-bottom:8px}
+.box h2{font-size:2.4rem;text-align:center;margin-bottom:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.row>div{min-width:0}
+.f{width:100%;min-width:0;height:52px;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:0 16px;font:400 1rem var(--sans);color:var(--tinta)}
+.stepper{display:flex;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:var(--r);margin-bottom:16px}
+.stepper button{width:56px;height:50px;background:none;border:0;font:300 1.5rem var(--sans);color:var(--ouro-texto);cursor:pointer}
+.stepper output{flex:1;text-align:center;font-weight:500}
+.quote{background:var(--marfim);padding:20px 22px;min-height:120px}
+.quote .ln{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:var(--mudo);padding:3px 0}
+.quote .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--ouro);font-weight:500}
+.quote .tot b{font:500 2.5rem var(--serif);color:var(--verde)}
+.quote .pp{text-align:right;color:var(--mudo);font-size:.82rem}
+.badge{border:1px solid var(--ouro);color:var(--ouro-texto);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;margin-left:8px;white-space:nowrap}
+.err{color:#9c3322;font-size:.92rem;text-align:center}
+.box .btn{width:100%;margin-top:20px}
+.small{font-size:.8rem;color:var(--mudo);margin-top:12px;text-align:center}
+.sale-img{height:260px;width:100%;object-fit:cover}
+.sale-body{padding:40px 44px 44px;text-align:center}
+.price{font:500 3.6rem/1 var(--serif);color:var(--verde);margin:12px 0 14px}
+.sale-body p{color:var(--mudo);margin-bottom:14px}
+.sale-body ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin:24px 0;text-align:left;font-size:.92rem;border-top:1px solid var(--linha)}
+.sale-body li{padding:11px 0;border-bottom:1px solid var(--linha)}
+.lb img{max-height:92vh;max-width:96vw}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:940px){
+ :root{--sec:80px}
+ .wrap{padding:0 20px}
+ .topbar{font-size:.76rem;gap:10px}.topbar .long{display:none}
+ .navr a{display:none}.logo{font-size:1.3rem}nav .wrap{height:66px}
+ .hero{padding:130px 0 40px}
+ .bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bar>div{padding:10px 14px;border-bottom:1px solid var(--linha)}
+ .bar>div:nth-child(2){border-right:0}
+ .bar>div:nth-child(3){grid-column:span 2}
+ .bar .btn{grid-column:span 2;min-height:54px;margin-top:8px}
+ .intro,.sale-card{grid-template-columns:1fr}.intro{gap:40px}
+ .intro>div:last-child{text-align:center}.intro .eyebrow{justify-content:center}.intro .eyebrow::before{display:block}
+ .specs{text-align:left}
+ .frame{padding:8px}.frame img{aspect-ratio:4/3}
+ .title{margin-bottom:44px}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bento figure{height:170px}.bento .big{height:240px}
+ .feat{grid-template-columns:repeat(2,1fr)}.feat>div{padding:30px 14px}.feat h3{font-size:1.35rem}
+ .facts b{font-size:1.7rem}.facts span{font-size:.6rem;letter-spacing:.14em}
+ .sale-card>img{min-height:240px}.sale-card>div{padding:44px 24px}
+ .final{padding:100px 0}
+ .box{padding:32px 20px}.box.wide{padding:0}.sale-body{padding:30px 22px}.sale-body ul{grid-template-columns:1fr}.price{font-size:2.8rem}
+}
+@media(max-width:420px){.feat{grid-template-columns:1fr}.row{gap:8px}.f{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* datas: mesmo tamanho e alinhamento, inclusive no iPhone */
+.date{display:block;position:relative;min-width:0}
+.date input{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;font-size:16px;line-height:normal}
+.date input::-webkit-date-and-time-value{margin:0;min-height:1.4em;text-align:inherit}
+.date:not(.has) input:not(:focus){color:transparent}
+.date:not(.has) input:not(:focus)::-webkit-datetime-edit{opacity:0}
+.date:not(.has):not(:focus-within)::after{content:"Escolher data";position:absolute;left:0;top:50%;transform:translateY(-50%);color:var(--mudo);font:400 .95rem var(--sans);pointer-events:none;white-space:nowrap}
+.row .date input{text-align:center;padding:0 8px}
+.row .date input::-webkit-date-and-time-value{text-align:center}
+.row .date:not(.has):not(:focus-within)::after{left:0;right:0;text-align:center}
+/* botões: mesma altura, mesma largura, centrados */
+section .btn:not(.box .btn),.final .btn{min-width:320px}
+.bar .btn{min-width:0!important;width:100%}
+.quote .ln span:last-child{white-space:nowrap}
+.badges{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding-bottom:4px}
+.badge{margin:0}
+@media(max-width:940px){section .btn:not(.box .btn),.final .btn{min-width:0;width:100%;max-width:340px;padding:0 16px}}
+
+.tot small{display:block;font-size:.8rem;font-weight:300;color:var(--mudo)}
+.quote .tot{align-items:center;gap:10px}
+.quote .tot b{white-space:nowrap}
+.box .eyebrow{padding:0 44px;letter-spacing:.22em}.box .eyebrow::before,.box .eyebrow::after{display:none}
+.box .eyebrow{font-size:.64rem;text-align:center}
+@media(max-width:940px){.facts{grid-template-columns:1fr;max-width:340px}.facts div{border-right:0;border-bottom:1px solid var(--linha-escura);padding:18px}.facts div:last-child{border-bottom:0}}
+@media(max-width:380px){
+ .wrap{padding:0 14px}.logo{font-size:1.1rem;letter-spacing:0}.navr .btn{padding:0 14px;letter-spacing:.14em}
+ .hero .eyebrow::before,.hero .eyebrow::after{display:none}
+ .box{padding:28px 14px}.box.wide{padding:0}.quote{padding:16px 12px}.quote .tot b{font-size:2rem}
+ .box .btn{letter-spacing:.12em;padding:0 10px}.row .date input{font-size:15px;padding:0 2px}.row .date input::-webkit-calendar-picker-indicator{margin:0;width:12px}
+}
+</style>
+</head>
+<body>
+
+<button class="topbar" data-open="venda"><b>À venda</b> <span><span class="long">Este rancho está à venda. </span>Veja o valor e as condições →</span></button>
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo">Rancho Brasilândia</a>
+  <div class="navr">
+    <a href="#galeria">Galeria</a><a href="#estrutura">Estrutura</a><a href="#valores">Valores</a>
+    <button class="btn" data-open="reserva">Reservar</button>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <img src="m/sol-raios.jpg" alt="Pôr do sol sobre o lago do Rio dos Bois">
+  <div class="in wrap">
+    <span class="eyebrow">Inaciolândia · Goiás</span>
+    <h1>Passe dias à beira do lago.</h1>
+    <p>Piscina aquecida, varanda gourmet e o melhor pôr do sol de Goiás. O rancho inteiro para a sua família.</p>
+    <div class="bar">
+      <div><label for="hci">Entrada</label><span class="date"><input type="date" id="hci"></span></div>
+      <div><label for="hco">Saída</label><span class="date"><input type="date" id="hco"></span></div>
+      <div><label for="hpp">Pessoas</label><select id="hpp"></select></div>
+      <button class="btn" id="hgo">Ver valor</button>
+    </div>
+    <div class="hint" id="hhint">Escolha as datas e veja o valor na hora</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap intro reveal">
+    <div class="frame"><img src="m/aerea.jpg" alt="Vista aérea do rancho e do lago"></div>
+    <div>
+      <span class="eyebrow">A experiência</span>
+      <h2>Natureza de verdade, com todo o conforto.</h2>
+      <p>O rancho fica às margens do reservatório do Rio dos Bois, com mais de 1 km de margem e estrada privativa até a água. De manhã, o sol nasce nos quartos. No fim do dia, a varanda assiste ao pôr do sol.</p>
+      <p>No meio disso: churrasco na área gourmet, mergulho na piscina aquecida e passeios de barco pelo lago.</p>
+      <ul class="specs"><li>3 quartos climatizados</li><li>2 suítes</li><li>Até 10 pessoas</li><li>Piscina aquecida</li><li>Varanda gourmet</li><li>Wi-fi fibra</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="gal">
+  <div class="wrap">
+    <div class="title reveal"><span class="eyebrow">Galeria</span><h2>Um lugar para voltar sempre</h2></div>
+    <div class="bento reveal">
+      <figure class="big"><img src="m/aerea-ponte.jpg" alt="Rancho e lago vistos do alto"><figcaption>O rancho</figcaption></figure>
+      <figure class="big"><img src="m/sol-lago.jpg" alt="Sol vermelho no lago"><figcaption>Entardecer</figcaption></figure>
+      <figure><img src="m/jetski.jpg" alt="Jet ski no lago"><figcaption>Dias no lago</figcaption></figure>
+      <figure><img src="m/suite-master.jpg" alt="Suíte"><figcaption>Suíte</figcaption></figure>
+      <figure><img src="m/churrasqueira.jpg" alt="Churrasqueira"><figcaption>Churrasqueira</figcaption></figure>
+      <figure><img src="m/cozinha.jpg" alt="Cozinha"><figcaption>Cozinha</figcaption></figure>
+      <figure class="big"><img src="m/sinuca.jpg" alt="Sinuca"><figcaption>Sinuca</figcaption></figure>
+      <figure class="big"><img src="m/nascer-sol.jpg" alt="Nascer do sol"><figcaption>Nascer do sol</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="estrutura">
+  <div class="wrap">
+    <div class="title reveal"><span class="eyebrow">Estrutura</span><h2>Tudo pronto para você chegar e relaxar</h2></div>
+    <div class="feat reveal">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg><h3>Quartos climatizados</h3><p>Duas suítes e um quarto, todos com cama de casal e ar-condicionado.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V6a3 3 0 0 1 6 0v3"/></svg><h3>Lugares na mesa</h3><p>Varanda gourmet com churrasqueira equipada e mesa de madeira maciça.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="8" r="3"/><path d="M12 1.5v1.5M5.5 8H7M17 8h1.5M7.4 3.4l1 1M16.6 3.4l-1 1"/></svg><h3>Piscina aquecida</h3><p>Aquecimento solar, iluminação em LED e gramado ao redor.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M5 10h14M8 5v2M8 13v4"/></svg><h3>Cozinha completa</h3><p>Geladeira, freezer, cervejeira, forno e micro-ondas.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="2.2"/><circle cx="12" cy="14.5" r="2.5"/></svg><h3>Lazer e jogos</h3><p>Sinuca, pebolim e pingue-pongue para todas as idades.</p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 8h-3l4 6H6l4-6H7zM12 16v3M3 22c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg><h3>Lago e natureza</h3><p>Acesso ao rio, pomar, pavões soltos e wi-fi por fibra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="valores" class="rates">
+  <div class="wrap reveal">
+    <div class="title"><span class="eyebrow">Valores</span><h2>Simule e descubra o valor da sua temporada</h2><p>Escolha as datas e o número de pessoas e veja na hora o total da estadia. Períodos de temporada, como fim de ano e Carnaval, têm valores próprios.</p></div>
+    <div class="facts"><div><b>2 diárias</b><span>Estadia mínima</span></div><div><b>10 pessoas</b><span>Capacidade</span></div><div><b>Contrato</b><span>Reserva segura</span></div></div>
+    <button class="btn" data-open="reserva">Simular minha temporada</button>
+    <p class="note">Taxa de limpeza inclusa no cálculo. Reserva mediante contrato.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal"><div class="sale-card">
+    <img src="m/aerea-ponte.jpg" alt="Rancho à venda visto do alto">
+    <div><span class="eyebrow">À venda</span><h2>Quer ser dono deste rancho?</h2><p>8.693 m² com escritura, mais de 1 km de margem do lago, piscina aquecida e energia solar. Veja o valor e as condições de pagamento.</p><button class="btn line" data-open="venda">Ver valor e condições</button></div>
+  </div></div>
+</section>
+
+<section class="final">
+  <img src="m/sol-dourado.jpg" alt="">
+  <div class="wrap"><h2>Escolha as datas. O lago espera por você.</h2><button class="btn" data-open="reserva">Simular e reservar</button></div>
+</section>
+
+<footer>
+  <span class="logo">Rancho Brasilândia</span>
+  <p>Inaciolândia · Goiás</p>
+  <button data-open="venda">O rancho está à venda · saiba mais</button>
+</footer>
+
+<!-- Reserva -->
+<div class="modal" id="reserva">
+  <div class="box">
+    <button class="x" data-close aria-label="Fechar">×</button>
+    <span class="eyebrow">Simulador de temporada</span>
+    <h2>Monte sua estadia</h2>
+    <div class="row">
+      <div><label class="l" for="ci">Entrada</label><span class="date"><input class="f" type="date" id="ci"></span></div>
+      <div><label class="l" for="co">Saída</label><span class="date"><input class="f" type="date" id="co"></span></div>
+    </div>
+    <label class="l">Pessoas</label>
+    <div class="stepper"><button type="button" id="minus" aria-label="Menos">−</button><output id="pp">10</output><button type="button" id="plus" aria-label="Mais">+</button></div>
+    <div class="quote" id="quote"></div>
+    <div style="margin-top:16px"><label class="l" for="nm">Seu nome</label><input class="f" type="text" id="nm" placeholder="Como podemos te chamar?"></div>
+    <button class="btn" id="send">Reservar pelo WhatsApp</button>
+    <p class="small">Sem pagamento agora. Confirmamos a disponibilidade e enviamos o contrato.</p>
+  </div>
+</div>
+
+<!-- Venda -->
+<div class="modal" id="venda">
+  <div class="box wide">
+    <button class="x" data-close aria-label="Fechar">×</button>
+    <img class="sale-img" src="m/aerea-ponte.jpg" alt="Rancho visto do alto">
+    <div class="sale-body">
+      <span class="eyebrow">À venda · oportunidade exclusiva</span>
+      <div class="price">R$ 1.500.000</div>
+      <p>Com todos os móveis. Valor especial para pagamento à vista.</p>
+      <p>Propriedade de 8.693 m² com escritura, às margens do Rio dos Bois, com mais de 1 km de frente para o lago e estrada privativa até a água. São 445,84 m² construídos, 3 quartos (2 suítes) e varanda gourmet de 115,89 m².</p>
+      <ul>
+        <li>Piscina com aquecimento solar</li><li>39 placas solares (≈ 1.557 kWh/mês)</li>
+        <li>2 poços artesianos, caixa de 10.000 L</li><li>Gerador de 8.000 W</li>
+        <li>5 ar-condicionados</li><li>Casa do caseiro com microcervejaria</li>
+        <li>Câmeras e alarme online</li><li>Internet por fibra óptica</li>
+      </ul>
+      <p>Parcelado: entrada a partir de R$ 800.000 e saldo em 24 ou 36 parcelas corrigidas pelo IPCA.</p>
+      <a class="btn" id="visit" target="_blank" rel="noopener">Agendar uma visita</a>
+    </div>
+  </div>
+</div>
+
+<div class="modal lb" id="lb"><img alt=""></div>
+
+<script>
+const WA='5564992418648'; // número do anúncio atual; trocar se for outro
+const BASE_PEAK=1562.5, BASE_REG=800, CLEAN=250, MAXP=10, MINN=2;
+const $=s=>document.querySelector(s), brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+// temporada: 22/dez a 04/jan e Carnaval (noites de sexta a terça). Cada data vale pela noite.
+const easter=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,
+  l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,m=(a+11*h+22*l)/451|0,k=h+l-7*m+114;return new Date(y,(k/31|0)-1,k%31+1)};
+const isCarnaval=d=>{const t=easter(d.getFullYear());t.setDate(t.getDate()-47);const x=Math.round((d-t)/864e5);return x>=-4&&x<=0};
+const isFimDeAno=d=>{const m=d.getMonth(),n=d.getDate();return (m==11&&n>=22)||(m==0&&n<=4)};
+const isPeak=d=>isFimDeAno(d)||isCarnaval(d);
+// nome da festa só aparece se a estadia incluir a noite dela
+const festa=d=>{const m=d.getMonth(),n=d.getDate();
+  if(m==11&&(n==24||n==25))return 'Natal';
+  if((m==11&&n>=30)||(m==0&&n==1))return 'Réveillon';
+  return isCarnaval(d)?'Carnaval':null};
+const factor=p=>0.7+0.03*p; // 10 pessoas = 100%
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+let people=10;
+for(let i=1;i<=MAXP;i++)$('#hpp').add(new Option(i+(i>1?' pessoas':' pessoa'),i,false,i==MAXP));
+
+function calc(ci,co,p){
+  let peak=0,reg=0,vPeak=0,vReg=0;const festas=new Set();
+  for(let d=new Date(ci);d<co;d.setDate(d.getDate()+1)){
+    if(isPeak(d)){peak++;vPeak+=BASE_PEAK*factor(p)}else{reg++;vReg+=BASE_REG*factor(p)}
+    const f=festa(d);if(f)festas.add(f);
+  }
+  const sub=vPeak+vReg;
+  return{peak,reg,vPeak,vReg,festas:[...festas],nights:peak+reg,sub,total:sub+CLEAN};
+}
+const diarias=n=>n+(n>1?' diárias':' diária');
+const syncDates=()=>document.querySelectorAll('.date input').forEach(i=>i.parentElement.classList.toggle('has',!!i.value));
+function render(){
+  syncDates();
+  $('#pp').textContent=people;
+  const q=$('#quote'),a=$('#ci').value,b=$('#co').value;
+  if(!a||!b){q.innerHTML='<p class="small" style="margin:34px 0">Escolha entrada e saída para ver o valor.</p>';return null}
+  const ci=parse(a),co=parse(b),n=Math.round((co-ci)/864e5);
+  if(n<MINN){q.innerHTML='<p class="err">Estadia mínima de '+MINN+' diárias.</p>';return null}
+  const r=calc(ci,co,people);
+  q.innerHTML=
+   (r.festas.length?`<div class="badges">${r.festas.map(f=>`<span class="badge">${f}</span>`).join('')}</div>`:'')+
+   (r.peak?`<div class="ln"><span>${diarias(r.peak)} em temporada</span><span>${brl(r.vPeak)}</span></div>`:'')+
+   (r.reg?`<div class="ln"><span>${diarias(r.reg)} fora de temporada</span><span>${brl(r.vReg)}</span></div>`:'')+
+   `<div class="ln"><span>Taxa de limpeza</span><span>${brl(CLEAN)}</span></div>
+    <div class="tot"><span>Total <small>${people} ${people>1?'pessoas':'pessoa'}</small></span><b>${brl(r.total)}</b></div>
+    <div class="pp">${brl(r.total/people)} por pessoa · ${brl(r.total/people/r.nights)} por pessoa/diária</div>`;
+  return{ci,co,r,n};
+}
+function setMin(ciId,coId){
+  $('#'+ciId).min=iso(new Date());
+  const a=$('#'+ciId).value;
+  if(a){const m=parse(a);m.setDate(m.getDate()+MINN);$('#'+coId).min=iso(m);if($('#'+coId).value&&parse($('#'+coId).value)<m)$('#'+coId).value=iso(m)}
+}
+[['ci','co'],['hci','hco']].forEach(([a,b])=>[a,b].forEach(i=>$('#'+i).addEventListener('change',()=>{setMin(a,b);syncDates();if(a=='ci')render()})));
+$('#minus').onclick=()=>{people=Math.max(1,people-1);render()};
+$('#plus').onclick=()=>{people=Math.min(MAXP,people+1);render()};
+$('#hgo').onclick=()=>{
+  $('#ci').value=$('#hci').value;$('#co').value=$('#hco').value;people=+$('#hpp').value;
+  setMin('ci','co');closeAll();open('reserva');
+};
+$('#send').onclick=()=>{
+  const s=render();
+  if(!s){alert('Escolha as datas (mínimo de '+MINN+' diárias).');return}
+  const f=d=>d.toLocaleDateString('pt-BR');
+  const nm=$('#nm').value.trim()||'um hóspede';
+  const msg=`Olá! Sou ${nm} e gostaria de reservar o Rancho Brasilândia.\n\nEntrada: ${f(s.ci)}\nSaída: ${f(s.co)}\nDiárias: ${s.n} (${s.r.peak} em temporada, ${s.r.reg} fora)\nPessoas: ${people}\nTotal simulado: ${brl(s.r.total)}\n\nHá disponibilidade?`;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+};
+$('#visit').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Tenho interesse em comprar o Rancho Brasilândia e gostaria de agendar uma visita.');
+
+const open=id=>{$('#'+id).classList.add('open');document.body.style.overflow='hidden';if(id=='reserva')render()};
+const closeAll=()=>{document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''};
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{closeAll();open(b.dataset.open)});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.querySelectorAll('.bento img').forEach(i=>i.parentElement.onclick=()=>{$('#lb img').src=i.src;open('lb')});
+const sc=()=>$('#nav').classList.toggle('scrolled',scrollY>60);addEventListener('scroll',sc);sc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.02});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setMin('ci','co');setMin('hci','hco');syncDates();
+document.querySelectorAll('.date input').forEach(i=>i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}}));
+// auto-check: Natal 22→26 com 10 pessoas = R$ 6.500,00
+console.assert(Math.abs(calc(new Date(2026,11,22),new Date(2026,11,26),10).total-6500)<.01,'cálculo Natal errado');
+</script>
+</body>
+</html>

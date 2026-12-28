@@ -2,354 +2,230 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rancho Brasilândia · Temporada no Rio dos Bois</title>
 <meta name="description" content="Rancho à beira do lago em Inaciolândia, Goiás. 3 quartos climatizados, piscina aquecida, varanda gourmet e acesso ao rio. Simule sua temporada.">
 <meta property="og:title" content="Rancho Brasilândia · Temporada no Rio dos Bois">
 <meta property="og:description" content="Pôr do sol no lago, piscina aquecida e varanda gourmet. Simule sua temporada em segundos.">
 <meta property="og:image" content="m/sol-raios.jpg">
-<meta name="theme-color" content="#0b1a15">
-<style>@font-face{font-family:'EB Garamond';src:url(f/eb-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'EB Garamond';src:url(f/eb-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'EB Garamond';src:url(f/eb-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Jost';src:url(f/jost-latin-300-normal.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:'Jost';src:url(f/jost-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Jost';src:url(f/jost-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
-
-:root{--noite:#0b1a15;--verde:#122a22;--marfim:#f4efe4;--papel:#fbf9f4;--tinta:#1c2420;--mudo:#66675f;
---ouro:#b3924f;--ouro-claro:#dcc48c;--ouro-texto:#7d6229;--linha:#ddd3bd;--linha-escura:rgba(220,196,140,.28);
---metal:linear-gradient(135deg,#a98644 0%,#e8d5a3 48%,#b8964f 100%);--r:2px;--sec:128px;
---serif:'EB Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+<meta name="theme-color" content="#3b0d1c">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brasilândia">
+<style>
+@font-face{font-family:Archivo;src:url(f/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--marca:#3b0d1c;--fundo:#f3ece2;--cartao:#fff;--brilho:#f0b98a;--tinta:#22080f;--mudo:#7a6668;--topo:64px;--aba:76px;--lado:248px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--papel);color:var(--tinta);font:300 1.02rem/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{background:var(--fundo);color:var(--tinta);font:400 1rem/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(2.3rem,4.4vw,3.7rem)}
-:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-.eyebrow{display:flex;align-items:center;gap:14px;font:500 .72rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro-texto);margin-bottom:20px}
-.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:var(--ouro)}
-.title{max-width:760px;margin:0 auto 64px;text-align:center}
-.title .eyebrow{justify-content:center}
-.title p{color:var(--mudo);margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 36px;background:var(--metal);color:var(--noite);border:0;border-radius:var(--r);font:500 .76rem var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:filter .3s,background-color .3s,color .3s}
-.btn:hover{filter:brightness(1.08)}
-.btn.line{background:none;border:1px solid var(--ouro);color:inherit}
-.btn.line:hover{background:var(--ouro);color:var(--noite)}
+button,input,select{font-family:Archivo,system-ui,sans-serif;color:inherit}
+button{cursor:pointer}
+svg{width:24px;height:24px;fill:currentColor;flex:none}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,4vw,3.4rem);font-stretch:118%}
+h2{font-size:1.25rem;font-stretch:112%}
+h3{font-size:1rem}
+:focus-visible{outline:3px solid #c56f3c;outline-offset:2px}
 
-.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:38px;width:100%;background:var(--noite);color:var(--marfim);border:0;border-bottom:1px solid var(--linha-escura);font:300 .84rem var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px;white-space:nowrap}
-.topbar b{font-weight:500;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro-claro)}
-nav{position:fixed;top:38px;left:0;right:0;z-index:50;color:var(--marfim);border-bottom:1px solid rgba(244,239,228,.2);transition:background .35s,border-color .35s}
-nav.scrolled{background:rgba(11,26,21,.95);backdrop-filter:blur(12px);border-color:var(--linha-escura)}
-nav .wrap{height:76px;display:flex;justify-content:space-between;align-items:center}
-.logo{font:500 1.55rem var(--serif);letter-spacing:.04em;white-space:nowrap}
-.navr{display:flex;align-items:center;gap:40px}
-.navr a{font:400 .72rem var(--sans);letter-spacing:.24em;text-transform:uppercase}
-.navr a:hover{color:var(--ouro-claro)}
-.navr .btn{min-height:42px;padding:0 24px}
+.side{position:fixed;inset:0 auto 0 0;width:var(--lado);background:var(--marca);color:#fff;padding:28px 16px;display:flex;flex-direction:column;gap:6px;z-index:20}
+.brand{font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:1.1;font-size:1.15rem;padding:0 12px 28px}
+.tab{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-radius:16px;font-weight:700}
+.tab:hover{background:rgba(255,255,255,.1)}
+.tab[aria-current]{background:var(--brilho);color:var(--tinta)}
+.top{display:none}
+main{margin-left:var(--lado);min-height:100%}
+.view{display:none;max-width:1120px;margin:0 auto;padding:32px}
+.view.on{display:block;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.title h1{font-size:clamp(1.7rem,3vw,2.4rem)}
 
-.hero{position:relative;min-height:max(700px,100svh);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--marfim);padding:160px 0 64px;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,26,21,.72),rgba(11,26,21,.3) 40%,rgba(11,26,21,.88))}
-.hero .in{position:relative;z-index:2;width:100%}
-.hero .eyebrow{justify-content:center;color:var(--ouro-claro)}
-.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);max-width:900px;margin:0 auto 24px}
-.hero p{max-width:560px;margin:0 auto 44px;font-size:1.12rem}
-.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 220px;max-width:940px;margin:0 auto;background:var(--papel);color:var(--tinta);border:1px solid var(--ouro);border-radius:var(--r);padding:8px;text-align:left;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.bar>div{padding:8px 22px;border-right:1px solid var(--linha);min-width:0}
-.bar>div:nth-child(3){border-right:0}
-.bar label,label.l{display:block;font:500 .66rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro-texto);margin-bottom:4px}
-.bar input,.bar select{width:100%;min-width:0;height:30px;border:0;background:none;font:400 1rem var(--sans);color:var(--tinta)}
-.bar .btn{padding:0 12px;min-height:66px}
-.hint{margin-top:18px;font-size:.86rem;letter-spacing:.04em;opacity:.85}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:58px;border:0;border-radius:18px;background:var(--marca);color:#fff;font-weight:800;font-stretch:110%;font-size:1rem}
+.btn.claro{background:var(--brilho);color:var(--tinta)}
+.card{background:var(--cartao);border-radius:28px;padding:20px;box-shadow:0 8px 28px rgba(59,13,28,.08)}
 
-section{padding:var(--sec) 0}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.frame{position:relative;padding:14px;border:1px solid var(--ouro)}
-.frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.intro .eyebrow::before{display:none}
-.intro h2{margin-bottom:28px}
-.intro p{color:var(--mudo);margin-bottom:18px}
-.specs{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:34px;border-top:1px solid var(--linha)}
-.specs li{padding:14px 0;border-bottom:1px solid var(--linha);font-weight:400;font-size:.94rem}
+.hero{position:relative;height:clamp(360px,56vh,560px);border-radius:28px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:28px}
+.hero img,.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after,.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(30,4,12,.9))}
+.hero div,.banner div{position:relative;z-index:1}
+.hero p{margin-top:8px;font-weight:500}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.field{background:var(--fundo);border-radius:18px;padding:8px 16px;height:58px;min-width:0}
+label,.lbl{display:block;font-size:.75rem;font-weight:700;color:var(--mudo);line-height:1.3}
+.field input,.field select{width:100%;min-width:0;height:26px;border:0;background:none;font-size:16px;font-weight:700}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px}
+.sec a{font-weight:700;color:var(--marca)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.strip a{position:relative;height:220px;border-radius:24px;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--tinta);border-radius:12px;padding:6px 12px;font-weight:800;font-size:.82rem}
+.banner{position:relative;display:flex;align-items:flex-end;min-height:220px;border-radius:28px;overflow:hidden;color:#fff;padding:24px;margin-top:32px}
 
-.gal{background:var(--marfim)}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.bento figure{position:relative;overflow:hidden;cursor:zoom-in;height:280px;border-radius:var(--r)}
-.bento .big{grid-column:span 2;height:420px}
-.bento img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
-.bento figure:hover img{transform:scale(1.05)}
-.bento figure::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(11,26,21,.75));pointer-events:none}
-.bento figcaption{position:absolute;left:0;right:0;bottom:16px;z-index:1;text-align:center;color:var(--marfim);font:400 1.25rem var(--serif);letter-spacing:.03em;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid button{position:relative;border:0;padding:0;height:250px;border-radius:24px;overflow:hidden;background:none}
+.grid .big{grid-column:span 2;height:360px}
+.grid img{width:100%;height:100%;object-fit:cover}
 
-.feat{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
-.feat>div{padding:48px 36px;text-align:center;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);transition:background .35s}
-.feat>div:hover{background:#fff}
-.feat svg{width:38px;height:38px;margin:0 auto 22px;display:block;fill:none;stroke:var(--ouro);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.feat h3{font-size:1.65rem;font-weight:500;margin-bottom:10px}
-.feat p{color:var(--mudo);font-size:.95rem;max-width:280px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stats div{background:var(--marca);color:#fff;border-radius:24px;padding:20px 8px;text-align:center}
+.stats b{display:block;font-size:2.4rem;font-weight:900;font-stretch:112%;color:var(--brilho);line-height:1.1;white-space:nowrap}
+.stats span{font-size:.85rem;font-weight:700}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{display:flex;gap:14px;align-items:center}
+.item i svg{width:30px;height:30px}
+.item i{color:var(--tinta);width:72px;height:72px;border-radius:18px;background:var(--brilho);display:grid;place-items:center;flex:none;font-style:normal;font-weight:900;font-size:1.5rem}
+.item p{font-size:.9rem;color:var(--mudo)}
+.about{margin:12px 0}
 
-.rates{background:var(--verde);color:var(--marfim);text-align:center}
-.rates .eyebrow,.sale-card .eyebrow{color:var(--ouro-claro)}
-.rates .title p{color:rgba(244,239,228,.75)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto 52px;border-block:1px solid var(--linha-escura)}
-.facts div{padding:30px 16px;border-right:1px solid var(--linha-escura)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font:400 2.1rem/1.2 var(--serif);color:var(--ouro-claro)}
-.facts span{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase}
-.note{font-size:.86rem;opacity:.7;margin-top:22px}
-
-.sale-card{display:grid;grid-template-columns:1fr 1fr;background:var(--noite);color:var(--marfim);border-radius:var(--r)}
-.sale-card>img{width:100%;height:100%;min-height:460px;object-fit:cover}
-.sale-card>div{align-self:center;text-align:center;padding:56px 48px}
-.sale-card .eyebrow{justify-content:center}
-.sale-card p{color:rgba(244,239,228,.75);margin:22px auto 34px;max-width:420px}
-
-.final{position:relative;overflow:hidden;text-align:center;color:var(--marfim);padding:170px 0}
-.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.final::before{content:"";position:absolute;inset:0;background:rgba(11,26,21,.6);z-index:1}
-.final .wrap{position:relative;z-index:2}
-.final h2{font-size:clamp(2.5rem,5.4vw,4.4rem);max-width:760px;margin:0 auto 40px}
-footer{background:var(--noite);color:var(--marfim);text-align:center;padding:64px 20px}
-footer .logo{display:block;margin-bottom:4px}
-footer p{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro-claro);margin-bottom:28px}
-footer button{background:none;border:0;border-bottom:1px solid var(--ouro);color:inherit;font:300 .9rem var(--sans);padding:4px 0;cursor:pointer}
-
-.modal{position:fixed;inset:0;z-index:100;background:rgba(11,26,21,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.box{background:var(--papel);width:100%;max-width:540px;max-height:94vh;overflow-y:auto;padding:44px 40px;position:relative;border-top:3px solid var(--ouro);border-radius:var(--r);animation:up .4s cubic-bezier(.2,.8,.2,1)}
-.box.wide{max-width:680px;padding:0}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1}}
-.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:1px solid var(--linha);border-radius:var(--r);background:var(--papel);color:var(--tinta);font:300 1.5rem/1 var(--sans);cursor:pointer;z-index:3}
-.box .eyebrow{justify-content:center;margin-bottom:8px}
-.box h2{font-size:2.4rem;text-align:center;margin-bottom:28px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .row>div{min-width:0}
-.f{width:100%;min-width:0;height:52px;background:#fff;border:1px solid var(--linha);border-radius:var(--r);padding:0 16px;font:400 1rem var(--sans);color:var(--tinta)}
-.stepper{display:flex;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:var(--r);margin-bottom:16px}
-.stepper button{width:56px;height:50px;background:none;border:0;font:300 1.5rem var(--sans);color:var(--ouro-texto);cursor:pointer}
-.stepper output{flex:1;text-align:center;font-weight:500}
-.quote{background:var(--marfim);padding:20px 22px;min-height:120px}
-.quote .ln{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:var(--mudo);padding:3px 0}
-.quote .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--ouro);font-weight:500}
-.quote .tot b{font:500 2.5rem var(--serif);color:var(--verde)}
-.quote .pp{text-align:right;color:var(--mudo);font-size:.82rem}
-.badge{border:1px solid var(--ouro);color:var(--ouro-texto);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;margin-left:8px;white-space:nowrap}
-.err{color:#9c3322;font-size:.92rem;text-align:center}
-.box .btn{width:100%;margin-top:20px}
-.small{font-size:.8rem;color:var(--mudo);margin-top:12px;text-align:center}
-.sale-img{height:260px;width:100%;object-fit:cover}
-.sale-body{padding:40px 44px 44px;text-align:center}
-.price{font:500 3.6rem/1 var(--serif);color:var(--verde);margin:12px 0 14px}
-.sale-body p{color:var(--mudo);margin-bottom:14px}
-.sale-body ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin:24px 0;text-align:left;font-size:.92rem;border-top:1px solid var(--linha)}
-.sale-body li{padding:11px 0;border-bottom:1px solid var(--linha)}
-.lb img{max-height:92vh;max-width:96vw}
-
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
-.reveal.in{opacity:1;transform:none}
-
-@media(max-width:940px){
- :root{--sec:80px}
- .wrap{padding:0 20px}
- .topbar{font-size:.76rem;gap:10px}.topbar .long{display:none}
- .navr a{display:none}.logo{font-size:1.3rem}nav .wrap{height:66px}
- .hero{padding:130px 0 40px}
- .bar{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bar>div{padding:10px 14px;border-bottom:1px solid var(--linha)}
- .bar>div:nth-child(2){border-right:0}
- .bar>div:nth-child(3){grid-column:span 2}
- .bar .btn{grid-column:span 2;min-height:54px;margin-top:8px}
- .intro,.sale-card{grid-template-columns:1fr}.intro{gap:40px}
- .intro>div:last-child{text-align:center}.intro .eyebrow{justify-content:center}.intro .eyebrow::before{display:block}
- .specs{text-align:left}
- .frame{padding:8px}.frame img{aspect-ratio:4/3}
- .title{margin-bottom:44px}
- .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .bento figure{height:170px}.bento .big{height:240px}
- .feat{grid-template-columns:repeat(2,1fr)}.feat>div{padding:30px 14px}.feat h3{font-size:1.35rem}
- .facts b{font-size:1.7rem}.facts span{font-size:.6rem;letter-spacing:.14em}
- .sale-card>img{min-height:240px}.sale-card>div{padding:44px 24px}
- .final{padding:100px 0}
- .box{padding:32px 20px}.box.wide{padding:0}.sale-body{padding:30px 22px}.sale-body ul{grid-template-columns:1fr}.price{font-size:2.8rem}
-}
-@media(max-width:420px){.feat{grid-template-columns:1fr}.row{gap:8px}.f{padding:0 10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
-
-/* datas: mesmo tamanho e alinhamento, inclusive no iPhone */
 .date{display:block;position:relative;min-width:0}
-.date input{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;font-size:16px;line-height:normal}
-.date input::-webkit-date-and-time-value{margin:0;min-height:1.4em;text-align:inherit}
+.date input{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0}
+.date input::-webkit-date-and-time-value{margin:0;min-height:1.4em;text-align:left}
 .date:not(.has) input:not(:focus){color:transparent}
 .date:not(.has) input:not(:focus)::-webkit-datetime-edit{opacity:0}
-.date:not(.has):not(:focus-within)::after{content:"Escolher data";position:absolute;left:0;top:50%;transform:translateY(-50%);color:var(--mudo);font:400 .95rem var(--sans);pointer-events:none;white-space:nowrap}
-.row .date input{text-align:center;padding:0 8px}
-.row .date input::-webkit-date-and-time-value{text-align:center}
-.row .date:not(.has):not(:focus-within)::after{left:0;right:0;text-align:center}
-/* botões: mesma altura, mesma largura, centrados */
-section .btn:not(.box .btn),.final .btn{min-width:320px}
-.bar .btn{min-width:0!important;width:100%}
-.quote .ln span:last-child{white-space:nowrap}
-.badges{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding-bottom:4px}
-.badge{margin:0}
-@media(max-width:940px){section .btn:not(.box .btn),.final .btn{min-width:0;width:100%;max-width:340px;padding:0 16px}}
+.date:not(.has):not(:focus-within)::after{content:"Escolher";position:absolute;left:0;top:50%;transform:translateY(-50%);font-weight:700;pointer-events:none}
+.stepper{display:flex;align-items:center;background:var(--fundo);border-radius:18px;height:58px;padding:5px;margin-bottom:10px}
+.stepper button{width:48px;height:48px;border:0;border-radius:14px;background:var(--marca);color:#fff;font-size:1.5rem}
+.stepper .lbl{flex:1;text-align:center;font-size:.95rem;color:var(--tinta)}
+.stepper output{font-weight:900;font-size:1.2rem}
+.name{margin-bottom:10px}
+.quote{background:var(--marca);color:#fff;border-radius:28px;padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:center;margin-bottom:12px}
+.quote .ln{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:.93rem}
+.quote .ln span:last-child{white-space:nowrap;font-weight:800}
+.quote .tot{text-align:center;margin-top:16px}
+.quote .tot span{display:block;font-weight:700}.quote .tot small{margin-left:6px;font-weight:400}
+.quote .tot b{display:block;font-weight:900;font-stretch:112%;font-size:clamp(2.2rem,10vw,3.2rem);color:var(--brilho);line-height:1.2;white-space:nowrap}
+.quote .pp{text-align:center;font-size:.8rem;opacity:.85}
+.badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.badge{background:var(--brilho);color:var(--tinta);border-radius:10px;padding:4px 12px;font-weight:800;font-size:.8rem}
+.err{text-align:center;color:var(--brilho);font-weight:700}
+.small{text-align:center;font-size:.85rem;margin-top:10px;color:var(--mudo)}
+.quote .small{color:#fff;margin:0!important}
 
-.tot small{display:block;font-size:.8rem;font-weight:300;color:var(--mudo)}
-.quote .tot{align-items:center;gap:10px}
-.quote .tot b{white-space:nowrap}
-.box .eyebrow{padding:0 44px;letter-spacing:.22em}.box .eyebrow::before,.box .eyebrow::after{display:none}
-.box .eyebrow{font-size:.64rem;text-align:center}
-@media(max-width:940px){.facts{grid-template-columns:1fr;max-width:340px}.facts div{border-right:0;border-bottom:1px solid var(--linha-escura);padding:18px}.facts div:last-child{border-bottom:0}}
-@media(max-width:380px){
- .wrap{padding:0 14px}.logo{font-size:1.1rem;letter-spacing:0}.navr .btn{padding:0 14px;letter-spacing:.14em}
- .hero .eyebrow::before,.hero .eyebrow::after{display:none}
- .box{padding:28px 14px}.box.wide{padding:0}.quote{padding:16px 12px}.quote .tot b{font-size:2rem}
- .box .btn{letter-spacing:.12em;padding:0 10px}.row .date input{font-size:15px;padding:0 2px}.row .date input::-webkit-calendar-picker-indicator{margin:0;width:12px}
+.sale-img{width:100%;height:100%;min-height:380px;object-fit:cover;border-radius:28px}
+.price{font-weight:900;font-stretch:112%;font-size:clamp(2.1rem,9vw,3.2rem);color:var(--marca);line-height:1.2;white-space:nowrap;margin-bottom:8px}
+.sale ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.sale li{background:var(--fundo);border-radius:14px;padding:10px 12px;font-size:.85rem;font-weight:700}
+.sale p{margin-bottom:12px}
+
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,2,8,.94);display:none;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:86vh;border-radius:20px}
+.modal button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border:0;border-radius:16px;background:#fff;color:var(--tinta);font-size:1.6rem}
+
+@media(max-width:940px){
+ .side{inset:auto 0 0;width:auto;height:calc(var(--aba) + env(safe-area-inset-bottom));flex-direction:row;padding:8px 6px env(safe-area-inset-bottom);gap:2px;background:var(--cartao);color:var(--mudo);box-shadow:0 -8px 28px rgba(59,13,28,.12)}
+ .brand{display:none}
+ .tab{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:0;min-height:60px;font-size:.68rem;white-space:nowrap}
+ .tab:hover{background:none}
+ .tab[aria-current]{background:var(--marca);color:var(--brilho)}
+ .top{display:flex;position:sticky;top:0;z-index:15;height:calc(var(--topo) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;align-items:center;justify-content:space-between;background:var(--fundo)}
+ .top .brand{display:block;padding:0;font-size:.9rem;color:var(--marca)}
+ .top a{background:var(--marca);color:#fff;border-radius:14px;padding:9px 16px;font-weight:800;font-size:.85rem}
+ main{margin-left:0;padding-bottom:calc(var(--aba) + env(safe-area-inset-bottom))}
+ .view{padding:4px 14px 20px}
+ .hero{height:clamp(290px,42svh,420px);padding:18px}.hero p{font-size:.9rem}
+ .quick{grid-template-columns:1fr 1fr;gap:8px}.quick .f3,.quick .btn{grid-column:span 2}
+ .card{padding:14px;border-radius:24px}
+ .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px;scroll-padding:14px;scrollbar-width:none}
+ .strip a{flex:0 0 44%;height:190px;scroll-snap-align:start}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}.grid button{height:170px;border-radius:20px}.grid .big{height:230px}
+ .stats{grid-template-columns:1fr 1fr;gap:8px}
+ .list,.two{grid-template-columns:1fr;gap:10px}
+ .item i svg{width:30px;height:30px}
+.item i{width:58px;height:58px}
+ .sale-img{min-height:0;height:220px}
 }
+@media(max-width:360px){.tab{font-size:.6rem}.sale ul{grid-template-columns:1fr}.field{padding:8px 10px}.top .brand{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
 </style>
 </head>
 <body>
+<nav class="side" aria-label="Menu"><div class="brand">Rancho<br>Brasilândia</div><a class="tab" href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11H5v9h5v-6h4v6h5v-9h2.5z"/></svg><span>Início</span></a><a class="tab" href="#fotos" data-tab="fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Fotos</span></a><a class="tab" href="#rancho" data-tab="rancho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>O rancho</span></a><a class="tab" href="#reserva" data-tab="reserva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v3h6V2h2v3h3v17H4V5h3zm-1 8v10h12V10zm2 2h4v4H8z"/></svg><span>Reservar</span></a><a class="tab" href="#venda" data-tab="venda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9zm4.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span>Comprar</span></a></nav>
+<main>
+<header class="top"><div class="brand">Rancho Brasilândia</div><a href="#venda">À venda</a></header>
 
-<button class="topbar" data-open="venda"><b>À venda</b> <span><span class="long">Este rancho está à venda. </span>Veja o valor e as condições →</span></button>
-<nav id="nav"><div class="wrap">
-  <a href="#" class="logo">Rancho Brasilândia</a>
-  <div class="navr">
-    <a href="#galeria">Galeria</a><a href="#estrutura">Estrutura</a><a href="#valores">Valores</a>
-    <button class="btn" data-open="reserva">Reservar</button>
+<section class="view" id="v-inicio">
+  <div class="hero"><img src="m/sol-raios.jpg" alt="Pôr do sol sobre o lago do Rio dos Bois"><div><h1>Passe dias à beira do lago.</h1><p>Inaciolândia, Goiás · O rancho inteiro para a sua família.</p></div></div>
+  <div class="card quick">
+    <div class="field"><label for="hci">Entrada</label><span class="date"><input type="date" id="hci"></span></div>
+    <div class="field"><label for="hco">Saída</label><span class="date"><input type="date" id="hco"></span></div>
+    <div class="field f3"><label for="hpp">Pessoas</label><select id="hpp"></select></div>
+    <button class="btn" id="hgo">Ver valor</button>
   </div>
-</div></nav>
+  <div class="sec"><h2>Conheça o rancho</h2><a href="#fotos">Ver fotos</a></div>
+  <div class="strip">
+    <a href="#fotos"><img src="m/aerea.jpg" alt="Vista aérea"><span class="pill">O rancho</span></a>
+    <a href="#fotos"><img src="m/jetski.jpg" alt="Jet ski no lago"><span class="pill">O lago</span></a>
+    <a href="#fotos"><img src="m/sinuca.jpg" alt="Varanda com sinuca"><span class="pill">Lazer</span></a>
+    <a href="#fotos"><img src="m/sol-lago.jpg" alt="Entardecer"><span class="pill">Entardecer</span></a>
+  </div>
+  <a href="#venda" class="banner"><img src="m/aerea-ponte.jpg" alt=""><div><h2>Quer ser dono deste rancho?</h2><p>8.693 m² com escritura. Ver valor e condições.</p></div></a>
+</section>
 
-<header class="hero">
-  <img src="m/sol-raios.jpg" alt="Pôr do sol sobre o lago do Rio dos Bois">
-  <div class="in wrap">
-    <span class="eyebrow">Inaciolândia · Goiás</span>
-    <h1>Passe dias à beira do lago.</h1>
-    <p>Piscina aquecida, varanda gourmet e o melhor pôr do sol de Goiás. O rancho inteiro para a sua família.</p>
-    <div class="bar">
-      <div><label for="hci">Entrada</label><span class="date"><input type="date" id="hci"></span></div>
-      <div><label for="hco">Saída</label><span class="date"><input type="date" id="hco"></span></div>
-      <div><label for="hpp">Pessoas</label><select id="hpp"></select></div>
-      <button class="btn" id="hgo">Ver valor</button>
+<section class="view" id="v-fotos">
+  <div class="title"><h1>Fotos</h1></div>
+  <div class="grid">
+<button class="big" data-foto><img src="m/aerea-ponte.jpg" alt="Rancho visto do alto"><span class="pill">O rancho</span></button>
+<button class="big" data-foto><img src="m/sol-lago.jpg" alt="Sol no lago"><span class="pill">Entardecer</span></button>
+<button data-foto><img src="m/jetski.jpg" alt="Jet ski"><span class="pill">Dias no lago</span></button>
+<button data-foto><img src="m/suite-master.jpg" alt="Suíte"><span class="pill">Suíte</span></button>
+<button data-foto><img src="m/churrasqueira.jpg" alt="Churrasqueira"><span class="pill">Churrasqueira</span></button>
+<button data-foto><img src="m/cozinha.jpg" alt="Cozinha"><span class="pill">Cozinha</span></button>
+<button class="big" data-foto><img src="m/sinuca.jpg" alt="Sinuca"><span class="pill">Sinuca</span></button>
+<button class="big" data-foto><img src="m/nascer-sol.jpg" alt="Nascer do sol"><span class="pill">Nascer do sol</span></button>
+  </div>
+</section>
+
+<section class="view" id="v-rancho">
+  <div class="title"><h1>O rancho</h1></div>
+  <div class="stats"><div><b>10</b><span>pessoas</span></div><div><b>3</b><span>quartos, 2 suítes</span></div><div><b>1 km+</b><span>de margem</span></div><div><b>12</b><span>lugares na mesa</span></div></div>
+  <div class="card about"><p>Às margens do reservatório do Rio dos Bois, com estrada privativa até a água. De manhã, o sol nasce nos quartos. No fim do dia, a varanda assiste ao pôr do sol.</p></div>
+  <div class="list"><div class="card item"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3v9h6V8h7a4 4 0 0 1 4 4v8h-3v-3H5v3H2z"/><circle cx="8" cy="11" r="2.5"/></svg></i><div><h3>Quartos climatizados</h3><p>Duas suítes e um quarto, com cama de casal e ar-condicionado.</p></div></div><div class="card item"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4z"/></svg></i><div><h3>Piscina aquecida</h3><p>Aquecimento solar, iluminação em LED e gramado ao redor.</p></div></div><div class="card item"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h20v3h-2l1 9h-3l-1-9H7l-1 9H3l1-9H2zM9 3h6v4H9z"/></svg></i><div><h3>Varanda gourmet</h3><p>Churrasqueira equipada e mesa de madeira maciça.</p></div></div><div class="card item"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zm2 2v6h8V4zm0 8v8h8v-8zm1-6h2v3H9zm0 8h2v4H9z" fill-rule="evenodd"/></svg></i><div><h3>Cozinha completa</h3><p>Geladeira, freezer, cervejeira, forno e micro-ondas.</p></div></div><div class="card item"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3 3 0 0 1 2 5.2A3.5 3.5 0 1 1 10 11.2 3 3 0 0 1 12 6z" fill-rule="evenodd"/></svg></i><div><h3>Lazer e jogos</h3><p>Sinuca, pebolim e pingue-pongue para todas as idades.</p></div></div><div class="card item"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c3-3 5-3 8 0s5 0 8 0l4-2v3c-4 4-7 4-10 1s-4-3-7 0l-3 0zm0 8c3-3 5-3 8 0s5 0 8 0l4-2v3c-4 4-7 4-10 1s-4-3-7 0l-3 0z"/></svg></i><div><h3>Lago e natureza</h3><p>Acesso ao rio, pomar, pavões soltos e wi-fi por fibra.</p></div></div></div>
+</section>
+
+<section class="view" id="v-reserva">
+  <div class="title"><h1>Reservar</h1></div>
+  <div class="two">
+    <div class="card">
+      <div class="row">
+        <div class="field"><label for="ci">Entrada</label><span class="date"><input type="date" id="ci"></span></div>
+        <div class="field"><label for="co">Saída</label><span class="date"><input type="date" id="co"></span></div>
+      </div>
+      <div class="stepper"><button type="button" id="minus" aria-label="Menos pessoas">−</button><span class="lbl"><output id="pp">10</output> pessoas</span><button type="button" id="plus" aria-label="Mais pessoas">+</button></div>
+      <div class="field name"><label for="nm">Seu nome</label><input type="text" id="nm" placeholder="Como podemos te chamar?"></div>
+      <p class="small">Fim de ano e Carnaval têm valores de temporada. Mínimo de 2 diárias.</p>
     </div>
-    <div class="hint" id="hhint">Escolha as datas e veja o valor na hora</div>
-  </div>
-</header>
-
-<section>
-  <div class="wrap intro reveal">
-    <div class="frame"><img src="m/aerea.jpg" alt="Vista aérea do rancho e do lago"></div>
     <div>
-      <span class="eyebrow">A experiência</span>
-      <h2>Natureza de verdade, com todo o conforto.</h2>
-      <p>O rancho fica às margens do reservatório do Rio dos Bois, com mais de 1 km de margem e estrada privativa até a água. De manhã, o sol nasce nos quartos. No fim do dia, a varanda assiste ao pôr do sol.</p>
-      <p>No meio disso: churrasco na área gourmet, mergulho na piscina aquecida e passeios de barco pelo lago.</p>
-      <ul class="specs"><li>3 quartos climatizados</li><li>2 suítes</li><li>Até 10 pessoas</li><li>Piscina aquecida</li><li>Varanda gourmet</li><li>Wi-fi fibra</li></ul>
+      <div class="quote" id="quote" aria-live="polite"></div>
+      <button class="btn" id="send">Reservar pelo WhatsApp</button>
+      <p class="small">Sem pagamento agora. Confirmamos a disponibilidade e enviamos o contrato.</p>
     </div>
   </div>
 </section>
 
-<section id="galeria" class="gal">
-  <div class="wrap">
-    <div class="title reveal"><span class="eyebrow">Galeria</span><h2>Um lugar para voltar sempre</h2></div>
-    <div class="bento reveal">
-      <figure class="big"><img src="m/aerea-ponte.jpg" alt="Rancho e lago vistos do alto"><figcaption>O rancho</figcaption></figure>
-      <figure class="big"><img src="m/sol-lago.jpg" alt="Sol vermelho no lago"><figcaption>Entardecer</figcaption></figure>
-      <figure><img src="m/jetski.jpg" alt="Jet ski no lago"><figcaption>Dias no lago</figcaption></figure>
-      <figure><img src="m/suite-master.jpg" alt="Suíte"><figcaption>Suíte</figcaption></figure>
-      <figure><img src="m/churrasqueira.jpg" alt="Churrasqueira"><figcaption>Churrasqueira</figcaption></figure>
-      <figure><img src="m/cozinha.jpg" alt="Cozinha"><figcaption>Cozinha</figcaption></figure>
-      <figure class="big"><img src="m/sinuca.jpg" alt="Sinuca"><figcaption>Sinuca</figcaption></figure>
-      <figure class="big"><img src="m/nascer-sol.jpg" alt="Nascer do sol"><figcaption>Nascer do sol</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="estrutura">
-  <div class="wrap">
-    <div class="title reveal"><span class="eyebrow">Estrutura</span><h2>Tudo pronto para você chegar e relaxar</h2></div>
-    <div class="feat reveal">
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg><h3>Quartos climatizados</h3><p>Duas suítes e um quarto, todos com cama de casal e ar-condicionado.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M5 9v11M19 9v11M9 9V6a3 3 0 0 1 6 0v3"/></svg><h3>Lugares na mesa</h3><p>Varanda gourmet com churrasqueira equipada e mesa de madeira maciça.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="8" r="3"/><path d="M12 1.5v1.5M5.5 8H7M17 8h1.5M7.4 3.4l1 1M16.6 3.4l-1 1"/></svg><h3>Piscina aquecida</h3><p>Aquecimento solar, iluminação em LED e gramado ao redor.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M5 10h14M8 5v2M8 13v4"/></svg><h3>Cozinha completa</h3><p>Geladeira, freezer, cervejeira, forno e micro-ondas.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="2.2"/><circle cx="12" cy="14.5" r="2.5"/></svg><h3>Lazer e jogos</h3><p>Sinuca, pebolim e pingue-pongue para todas as idades.</p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 8h-3l4 6H6l4-6H7zM12 16v3M3 22c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg><h3>Lago e natureza</h3><p>Acesso ao rio, pomar, pavões soltos e wi-fi por fibra.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="valores" class="rates">
-  <div class="wrap reveal">
-    <div class="title"><span class="eyebrow">Valores</span><h2>Simule e descubra o valor da sua temporada</h2><p>Escolha as datas e o número de pessoas e veja na hora o total da estadia. Períodos de temporada, como fim de ano e Carnaval, têm valores próprios.</p></div>
-    <div class="facts"><div><b>2 diárias</b><span>Estadia mínima</span></div><div><b>10 pessoas</b><span>Capacidade</span></div><div><b>Contrato</b><span>Reserva segura</span></div></div>
-    <button class="btn" data-open="reserva">Simular minha temporada</button>
-    <p class="note">Taxa de limpeza inclusa no cálculo. Reserva mediante contrato.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap reveal"><div class="sale-card">
-    <img src="m/aerea-ponte.jpg" alt="Rancho à venda visto do alto">
-    <div><span class="eyebrow">À venda</span><h2>Quer ser dono deste rancho?</h2><p>8.693 m² com escritura, mais de 1 km de margem do lago, piscina aquecida e energia solar. Veja o valor e as condições de pagamento.</p><button class="btn line" data-open="venda">Ver valor e condições</button></div>
-  </div></div>
-</section>
-
-<section class="final">
-  <img src="m/sol-dourado.jpg" alt="">
-  <div class="wrap"><h2>Escolha as datas. O lago espera por você.</h2><button class="btn" data-open="reserva">Simular e reservar</button></div>
-</section>
-
-<footer>
-  <span class="logo">Rancho Brasilândia</span>
-  <p>Inaciolândia · Goiás</p>
-  <button data-open="venda">O rancho está à venda · saiba mais</button>
-</footer>
-
-<!-- Reserva -->
-<div class="modal" id="reserva">
-  <div class="box">
-    <button class="x" data-close aria-label="Fechar">×</button>
-    <span class="eyebrow">Simulador de temporada</span>
-    <h2>Monte sua estadia</h2>
-    <div class="row">
-      <div><label class="l" for="ci">Entrada</label><span class="date"><input class="f" type="date" id="ci"></span></div>
-      <div><label class="l" for="co">Saída</label><span class="date"><input class="f" type="date" id="co"></span></div>
-    </div>
-    <label class="l">Pessoas</label>
-    <div class="stepper"><button type="button" id="minus" aria-label="Menos">−</button><output id="pp">10</output><button type="button" id="plus" aria-label="Mais">+</button></div>
-    <div class="quote" id="quote"></div>
-    <div style="margin-top:16px"><label class="l" for="nm">Seu nome</label><input class="f" type="text" id="nm" placeholder="Como podemos te chamar?"></div>
-    <button class="btn" id="send">Reservar pelo WhatsApp</button>
-    <p class="small">Sem pagamento agora. Confirmamos a disponibilidade e enviamos o contrato.</p>
-  </div>
-</div>
-
-<!-- Venda -->
-<div class="modal" id="venda">
-  <div class="box wide">
-    <button class="x" data-close aria-label="Fechar">×</button>
+<section class="view" id="v-venda">
+  <div class="title"><h1>Comprar o rancho</h1></div>
+  <div class="two">
     <img class="sale-img" src="m/aerea-ponte.jpg" alt="Rancho visto do alto">
-    <div class="sale-body">
-      <span class="eyebrow">À venda · oportunidade exclusiva</span>
+    <div class="card sale">
       <div class="price">R$ 1.500.000</div>
       <p>Com todos os móveis. Valor especial para pagamento à vista.</p>
       <p>Propriedade de 8.693 m² com escritura, às margens do Rio dos Bois, com mais de 1 km de frente para o lago e estrada privativa até a água. São 445,84 m² construídos, 3 quartos (2 suítes) e varanda gourmet de 115,89 m².</p>
-      <ul>
-        <li>Piscina com aquecimento solar</li><li>39 placas solares (≈ 1.557 kWh/mês)</li>
-        <li>2 poços artesianos, caixa de 10.000 L</li><li>Gerador de 8.000 W</li>
-        <li>5 ar-condicionados</li><li>Casa do caseiro com microcervejaria</li>
-        <li>Câmeras e alarme online</li><li>Internet por fibra óptica</li>
-      </ul>
+      <ul><li>Piscina com aquecimento solar</li><li>39 placas solares (≈ 1.557 kWh/mês)</li><li>2 poços artesianos, caixa de 10.000 L</li><li>Gerador de 8.000 W</li><li>5 ar-condicionados</li><li>Casa do caseiro com microcervejaria</li><li>Câmeras e alarme online</li><li>Internet por fibra óptica</li></ul>
       <p>Parcelado: entrada a partir de R$ 800.000 e saldo em 24 ou 36 parcelas corrigidas pelo IPCA.</p>
       <a class="btn" id="visit" target="_blank" rel="noopener">Agendar uma visita</a>
     </div>
   </div>
-</div>
-
-<div class="modal lb" id="lb"><img alt=""></div>
-
+</section>
+</main>
+<div class="modal" id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""><button aria-label="Fechar">×</button></div>
 <script>
 const WA='5564992418648'; // número do anúncio atual; trocar se for outro
 const BASE_PEAK=1562.5, BASE_REG=800, CLEAN=250, MAXP=10, MINN=2;
@@ -405,11 +281,20 @@ function setMin(ciId,coId){
   if(a){const m=parse(a);m.setDate(m.getDate()+MINN);$('#'+coId).min=iso(m);if($('#'+coId).value&&parse($('#'+coId).value)<m)$('#'+coId).value=iso(m)}
 }
 [['ci','co'],['hci','hco']].forEach(([a,b])=>[a,b].forEach(i=>$('#'+i).addEventListener('change',()=>{setMin(a,b);syncDates();if(a=='ci')render()})));
+// navegação entre telas
+const VIEWS=['inicio','fotos','rancho','reserva','venda'];
+function show(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'inicio';
+  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x==v));
+  document.querySelectorAll('[data-tab]').forEach(t=>t.dataset.tab==v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
+  $('#lb').classList.remove('open');scrollTo(0,0);if(v=='reserva')render();
+}
+addEventListener('hashchange',show);
 $('#minus').onclick=()=>{people=Math.max(1,people-1);render()};
 $('#plus').onclick=()=>{people=Math.min(MAXP,people+1);render()};
 $('#hgo').onclick=()=>{
   $('#ci').value=$('#hci').value;$('#co').value=$('#hco').value;people=+$('#hpp').value;
-  setMin('ci','co');closeAll();open('reserva');
+  setMin('ci','co');location.hash='reserva';render();
 };
 $('#send').onclick=()=>{
   const s=render();
@@ -421,17 +306,10 @@ $('#send').onclick=()=>{
 };
 $('#visit').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Olá! Tenho interesse em comprar o Rancho Brasilândia e gostaria de agendar uma visita.');
 
-const open=id=>{$('#'+id).classList.add('open');document.body.style.overflow='hidden';if(id=='reserva')render()};
-const closeAll=()=>{document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''};
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{closeAll();open(b.dataset.open)});
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
-addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-document.querySelectorAll('.bento img').forEach(i=>i.parentElement.onclick=()=>{$('#lb img').src=i.src;open('lb')});
-const sc=()=>$('#nav').classList.toggle('scrolled',scrollY>60);addEventListener('scroll',sc);sc();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.02});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-setMin('ci','co');setMin('hci','hco');syncDates();
+document.querySelectorAll('[data-foto]').forEach(b=>b.onclick=()=>{$('#lb img').src=b.querySelector('img').src;$('#lb').classList.add('open')});
+$('#lb').onclick=()=>$('#lb').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('open')});
+setMin('ci','co');setMin('hci','hco');show();syncDates();
 document.querySelectorAll('.date input').forEach(i=>i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}}));
 // auto-check: Natal 22→26 com 10 pessoas = R$ 6.500,00
 console.assert(Math.abs(calc(new Date(2026,11,22),new Date(2026,11,26),10).total-6500)<.01,'cálculo Natal errado');
